@@ -212,6 +212,8 @@ export default function RegistrationForm({ mode }: { mode: Mode }) {
       address: base.address,
       pan: base.pan,
       aadhar: base.aadhar,
+      // PAN does not change — the PAN card on record is reused.
+      panCardDocument: base.panCardDocument,
       experienceYears: base.experienceYears,
       qualifications: base.qualifications,
       designation: base.designation,
@@ -282,7 +284,8 @@ export default function RegistrationForm({ mode }: { mode: Mode }) {
     if (!form.resume) e.resume = 'Upload your resume.';
     if (!form.qualificationDocument)
       e.qualificationDocument = 'Upload your highest qualification document.';
-    if (!form.panCardDocument) e.panCardDocument = 'Upload your PAN card.';
+    if (!isReapply && !form.panCardDocument)
+      e.panCardDocument = 'Upload your PAN card.';
 
     // One application in process per PAN per department.
     const clash = departments.find(d =>
@@ -822,10 +825,14 @@ export default function RegistrationForm({ mode }: { mode: Mode }) {
 
       <FormCard
         title="Documents"
-        subtitle="PDF, up to 2 MB each. All three documents are compulsory."
+        subtitle={
+          isReapply
+            ? 'Upload your latest resume and highest qualification — PDF, up to 2 MB each. Your PAN card on record is used.'
+            : 'PDF, up to 2 MB each. All three documents are compulsory.'
+        }
         icon="paperclip"
       >
-        <FormGrid columns={3}>
+        <FormGrid columns={isReapply ? 2 : 3}>
           <FileUpload
             label="Resume / Bio-data"
             required
@@ -848,17 +855,19 @@ export default function RegistrationForm({ mode }: { mode: Mode }) {
             errorMessage={errors.qualificationDocument}
             onChange={f => set('qualificationDocument', f ? f.name : '')}
           />
-          <FileUpload
-            label="PAN Card"
-            required
-            mode="file"
-            accept=".pdf,image/*"
-            maxSizeKB={2048}
-            uploadNote="Self-attested copy of your PAN card — PDF or image, up to 2 MB"
-            value={form.panCardDocument}
-            errorMessage={errors.panCardDocument}
-            onChange={f => set('panCardDocument', f ? f.name : '')}
-          />
+          {!isReapply && (
+            <FileUpload
+              label="PAN Card"
+              required
+              mode="file"
+              accept=".pdf,image/*"
+              maxSizeKB={2048}
+              uploadNote="Self-attested copy of your PAN card — PDF or image, up to 2 MB"
+              value={form.panCardDocument}
+              errorMessage={errors.panCardDocument}
+              onChange={f => set('panCardDocument', f ? f.name : '')}
+            />
+          )}
         </FormGrid>
       </FormCard>
 
