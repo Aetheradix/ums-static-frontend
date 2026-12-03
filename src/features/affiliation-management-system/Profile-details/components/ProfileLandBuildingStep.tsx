@@ -16,6 +16,7 @@ import { FormCard, FormGrid } from 'shared/new-components';
 import { getCollegeRegistration } from '../../registrationStore';
 import MultiPhotoUpload from './MultiPhotoUpload';
 import type { ProfileDetailsFormData } from './form.hook';
+import { yesNoNaOptions } from './options';
 
 interface ProfileLandBuildingStepProps {
   register: (name: Path<ProfileDetailsFormData>) => {
@@ -27,18 +28,18 @@ interface ProfileLandBuildingStepProps {
   setValue: UseFormSetValue<ProfileDetailsFormData>;
 }
 
-const landTypeOptions = [
+// Land Type and Building Type share one option list: the Building Type is
+// auto-set from the Land Type, so ownership documents are collected only once.
+const ownershipTypeOptions = [
   { id: 'self-owned', name: 'Self-Owned' },
   { id: 'society-owned', name: 'Society-Owned' },
   { id: 'rented', name: 'Rented' },
   { id: 'lease', name: 'Lease' },
 ];
 
-const buildingTypeOptions = [
-  { id: 'Self-Owned', name: 'Self-Owned' },
-  { id: 'Society-Owned', name: 'Society-Owned' },
-  { id: 'Rented', name: 'Rented' },
-  { id: 'Lease', name: 'Lease' },
+const guardArrangementOptions = [
+  { id: 'self-hired', name: 'Self Hired' },
+  { id: 'agency', name: 'Agency' },
 ];
 
 export default function ProfileLandBuildingStep({
@@ -47,19 +48,23 @@ export default function ProfileLandBuildingStep({
   formState,
   setValue,
 }: ProfileLandBuildingStepProps) {
-  const yesNoOptions = [
-    { id: 'yes', name: 'Yes' },
-    { id: 'no', name: 'No' },
-  ];
-
   // Regulatory body selected during college registration (e.g. UGC, AICTE, BCI)
   const regulatoryBody = getCollegeRegistration()?.approvalAuthority;
 
   const landType = useWatch({ control, name: 'landType' });
-  const buildingType = useWatch({ control, name: 'buildingType' });
+  const isSafetyGuardsAvailable = useWatch({
+    control,
+    name: 'safetyGuardsAvailable',
+  });
+  const guardArrangement = useWatch({ control, name: 'guardArrangement' });
   const isSharedCampus = useWatch({ control, name: 'sharedCampus' });
   const latitude = useWatch({ control, name: 'latitude' });
   const longitude = useWatch({ control, name: 'longitude' });
+
+  // Building Type always follows the Land Type.
+  useEffect(() => {
+    setValue('buildingType', landType || '');
+  }, [landType, setValue]);
 
   // Auto-capture the building's latitude/longitude for geolocation tagging.
   useEffect(() => {
@@ -96,7 +101,7 @@ export default function ProfileLandBuildingStep({
             name="landNormsFulfilled"
             control={control}
             placeholder="Select"
-            data={yesNoOptions}
+            data={yesNoNaOptions}
             textField="name"
             valueField="id"
             errorMessage={
@@ -108,7 +113,7 @@ export default function ProfileLandBuildingStep({
             name="landType"
             control={control}
             placeholder="Select Land Type"
-            data={landTypeOptions}
+            data={ownershipTypeOptions}
             textField="name"
             valueField="id"
             errorMessage={formState.errors.landType?.message as string}
@@ -124,12 +129,12 @@ export default function ProfileLandBuildingStep({
         {(landType === 'self-owned' || landType === 'society-owned') && (
           <div className="mt-4">
             <FileUpload
-              label="Registry Document"
+              label="Land & Building Registry Document"
               name="landRegistryDocument"
               control={control}
               mode="file"
               accept=".pdf,image/*"
-              uploadNote="Upload the land registry document"
+              uploadNote="Upload the registry document of the land and building"
               errorMessage={
                 formState.errors.landRegistryDocument?.message as string
               }
@@ -139,7 +144,7 @@ export default function ProfileLandBuildingStep({
         {landType === 'rented' && (
           <div className="mt-4">
             <FileUpload
-              label="Rent Agreement"
+              label="Land & Building Rent Agreement"
               name="landRentAgreement"
               control={control}
               mode="file"
@@ -154,7 +159,7 @@ export default function ProfileLandBuildingStep({
         {landType === 'lease' && (
           <div className="mt-4">
             <FileUpload
-              label="Lease Deed / Document"
+              label="Land & Building Lease Deed / Document"
               name="landLeaseDocument"
               control={control}
               mode="file"
@@ -187,8 +192,10 @@ export default function ProfileLandBuildingStep({
             label="Building Type"
             name="buildingType"
             control={control}
-            placeholder="Select Building Type"
-            data={buildingTypeOptions}
+            placeholder="Select Land Type first"
+            data={ownershipTypeOptions}
+            disabled
+            subLabel="Auto-set as per Land Type"
             textField="name"
             valueField="id"
             errorMessage={formState.errors.buildingType?.message as string}
@@ -206,66 +213,6 @@ export default function ProfileLandBuildingStep({
             errorMessage={formState.errors.builtUpArea?.message as string}
           />
         </FormGrid>
-
-        {(buildingType?.toLowerCase() === 'self-owned' ||
-          buildingType?.toLowerCase() === 'society-owned') && (
-          <div className="mt-4">
-            <FormGrid columns={2}>
-              <FileUpload
-                label="Registry Document"
-                name="registryDocument"
-                control={control}
-                mode="file"
-                accept=".pdf,image/*"
-                uploadNote="Upload the building registry document"
-                errorMessage={
-                  formState.errors.registryDocument?.message as string
-                }
-              />
-              <FileUpload
-                label="Khasra Document"
-                name="buildingKhasraDocument"
-                control={control}
-                mode="file"
-                accept=".pdf,image/*"
-                uploadNote="Upload the Khasra document"
-                errorMessage={
-                  formState.errors.buildingKhasraDocument?.message as string
-                }
-              />
-            </FormGrid>
-          </div>
-        )}
-        {buildingType?.toLowerCase() === 'rented' && (
-          <div className="mt-4">
-            <FileUpload
-              label="Rent Agreement"
-              name="rentAgreementDocument"
-              control={control}
-              mode="file"
-              accept=".pdf,image/*"
-              uploadNote="Upload the registered rent agreement"
-              errorMessage={
-                formState.errors.rentAgreementDocument?.message as string
-              }
-            />
-          </div>
-        )}
-        {buildingType?.toLowerCase() === 'lease' && (
-          <div className="mt-4">
-            <FileUpload
-              label="Lease Deed Document"
-              name="leaseDeedDocument"
-              control={control}
-              mode="file"
-              accept=".pdf,image/*"
-              uploadNote="Upload the lease deed document"
-              errorMessage={
-                formState.errors.leaseDeedDocument?.message as string
-              }
-            />
-          </div>
-        )}
 
         <div className="mt-4">
           <TextArea
@@ -386,7 +333,7 @@ export default function ProfileLandBuildingStep({
               name="sharedCampus"
               control={control}
               placeholder="Select"
-              data={yesNoOptions}
+              data={yesNoNaOptions}
               textField="name"
               valueField="id"
               errorMessage={formState.errors.sharedCampus?.message as string}
@@ -401,6 +348,258 @@ export default function ProfileLandBuildingStep({
                 }
               />
             )}
+          </FormGrid>
+        </div>
+      </FormCard>
+
+      <FormCard title="SAFETY & SECURITY" icon="shield">
+        <FormGrid columns={1}>
+          <DropDownList
+            label="Safety Guards Available?"
+            name="safetyGuardsAvailable"
+            control={control}
+            placeholder="Select"
+            data={yesNoNaOptions}
+            textField="name"
+            valueField="id"
+            errorMessage={
+              formState.errors.safetyGuardsAvailable?.message as string
+            }
+          />
+        </FormGrid>
+
+        {isSafetyGuardsAvailable === 'yes' && (
+          <div className="mt-4">
+            <FormGrid columns={1}>
+              <DropDownList
+                label="Safety Guards Hired Through"
+                name="guardArrangement"
+                control={control}
+                placeholder="Select"
+                data={guardArrangementOptions}
+                textField="name"
+                valueField="id"
+                errorMessage={
+                  formState.errors.guardArrangement?.message as string
+                }
+              />
+            </FormGrid>
+
+            {guardArrangement === 'self-hired' && (
+              <div className="mt-4">
+                <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 border-b pb-2 mb-4">
+                  Self Hired Guard Details
+                </h3>
+                <FormGrid columns={3}>
+                  <TextBox
+                    label="Number of Guards"
+                    placeholder="e.g. 6"
+                    {...register('selfGuardsCount')}
+                    errorMessage={
+                      formState.errors.selfGuardsCount?.message as string
+                    }
+                  />
+                  <TextBox
+                    label="Security Supervisor / Head Guard Name"
+                    placeholder="Enter Name"
+                    {...register('selfGuardSupervisorName')}
+                    errorMessage={
+                      formState.errors.selfGuardSupervisorName
+                        ?.message as string
+                    }
+                  />
+                  <TextBox
+                    label="Supervisor Contact Number"
+                    placeholder="e.g. 9876543210"
+                    maxLength={10}
+                    {...register('selfGuardContactNumber')}
+                    errorMessage={
+                      formState.errors.selfGuardContactNumber?.message as string
+                    }
+                  />
+                </FormGrid>
+                <div className="mt-4">
+                  <TextBox
+                    label="Shift / Deployment Details"
+                    placeholder="e.g. 3 shifts, 2 guards per shift at the main gate"
+                    {...register('selfGuardShiftDetails')}
+                    errorMessage={
+                      formState.errors.selfGuardShiftDetails?.message as string
+                    }
+                  />
+                </div>
+              </div>
+            )}
+
+            {guardArrangement === 'agency' && (
+              <div className="mt-4">
+                <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 border-b pb-2 mb-4">
+                  Security Agency Details
+                </h3>
+                <FormGrid columns={3}>
+                  <TextBox
+                    label="Agency Name"
+                    placeholder="Enter Agency Name"
+                    {...register('agencyName')}
+                    errorMessage={
+                      formState.errors.agencyName?.message as string
+                    }
+                  />
+                  <TextBox
+                    label="Agency License / Registration No."
+                    placeholder="e.g. PSARA licence number"
+                    {...register('agencyLicenseNo')}
+                    errorMessage={
+                      formState.errors.agencyLicenseNo?.message as string
+                    }
+                  />
+                  <TextBox
+                    label="Number of Guards Deployed"
+                    placeholder="e.g. 6"
+                    {...register('agencyGuardsCount')}
+                    errorMessage={
+                      formState.errors.agencyGuardsCount?.message as string
+                    }
+                  />
+                  <TextBox
+                    label="Agency Contact Person"
+                    placeholder="Enter Name"
+                    {...register('agencyContactPerson')}
+                    errorMessage={
+                      formState.errors.agencyContactPerson?.message as string
+                    }
+                  />
+                  <TextBox
+                    label="Agency Contact Number"
+                    placeholder="e.g. 9876543210"
+                    maxLength={10}
+                    {...register('agencyContactNumber')}
+                    errorMessage={
+                      formState.errors.agencyContactNumber?.message as string
+                    }
+                  />
+                  <TextBox
+                    label="Agency Address"
+                    placeholder="Enter Address"
+                    {...register('agencyAddress')}
+                    errorMessage={
+                      formState.errors.agencyAddress?.message as string
+                    }
+                  />
+                </FormGrid>
+                <div className="mt-4">
+                  <FileUpload
+                    label="Agency Agreement / Contract"
+                    name="agencyAgreementDocument"
+                    control={control}
+                    mode="file"
+                    accept=".pdf,image/*"
+                    uploadNote="Upload the agreement signed with the security agency"
+                    errorMessage={
+                      formState.errors.agencyAgreementDocument
+                        ?.message as string
+                    }
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="mt-6">
+          <h3 className="text-sm font-semibold text-gray-700 border-b pb-2 mb-4">
+            Fire Safety
+          </h3>
+          <FormGrid columns={3}>
+            <DropDownList
+              label="Fire Fighting Facility?"
+              name="fireFightingFacility"
+              control={control}
+              placeholder="Select"
+              data={yesNoNaOptions}
+              textField="name"
+              valueField="id"
+              errorMessage={
+                formState.errors.fireFightingFacility?.message as string
+              }
+            />
+            <DropDownList
+              label="Fire Extinguishers?"
+              name="fireExtinguishers"
+              control={control}
+              placeholder="Select"
+              data={yesNoNaOptions}
+              textField="name"
+              valueField="id"
+              errorMessage={
+                formState.errors.fireExtinguishers?.message as string
+              }
+            />
+            <DropDownList
+              label="Fire Alarm System?"
+              name="fireAlarmSystem"
+              control={control}
+              placeholder="Select"
+              data={yesNoNaOptions}
+              textField="name"
+              valueField="id"
+              errorMessage={formState.errors.fireAlarmSystem?.message as string}
+            />
+          </FormGrid>
+          <div className="mt-4">
+            <FileUpload
+              label="Fire NOC Document"
+              name="fireNocDocument"
+              control={control}
+              mode="file"
+              accept=".pdf,image/*"
+              uploadNote="Upload the Fire NOC issued by the fire department"
+              errorMessage={formState.errors.fireNocDocument?.message as string}
+            />
+          </div>
+        </div>
+
+        <div className="mt-6">
+          <h3 className="text-sm font-semibold text-gray-700 border-b pb-2 mb-4">
+            Medical Safety
+          </h3>
+          <FormGrid columns={3}>
+            <DropDownList
+              label="Medical Attendant Available?"
+              name="medicalAttendantAvailable"
+              control={control}
+              placeholder="Select"
+              data={yesNoNaOptions}
+              textField="name"
+              valueField="id"
+              errorMessage={
+                formState.errors.medicalAttendantAvailable?.message as string
+              }
+            />
+            <DropDownList
+              label="Emergency Medicine Stock?"
+              name="emergencyMedicineStock"
+              control={control}
+              placeholder="Select"
+              data={yesNoNaOptions}
+              textField="name"
+              valueField="id"
+              errorMessage={
+                formState.errors.emergencyMedicineStock?.message as string
+              }
+            />
+            <DropDownList
+              label="First Aid Facility?"
+              name="firstAidFacility"
+              control={control}
+              placeholder="Select"
+              data={yesNoNaOptions}
+              textField="name"
+              valueField="id"
+              errorMessage={
+                formState.errors.firstAidFacility?.message as string
+              }
+            />
           </FormGrid>
         </div>
       </FormCard>

@@ -4,6 +4,7 @@ import { DropDownList, FileUpload, TextBox } from 'shared/components/forms';
 import { FormCard, FormGrid } from 'shared/new-components';
 import MultiPhotoUpload from './MultiPhotoUpload';
 import type { ProfileDetailsFormData } from './form.hook';
+import { yesNoNaOptions } from './options';
 
 interface ProfileOthersStepProps {
   register: (name: Path<ProfileDetailsFormData>) => {
@@ -19,23 +20,10 @@ export default function ProfileOthersStep({
   control,
   formState,
 }: ProfileOthersStepProps) {
-  const yesNoOptions = [
-    { id: 'yes', name: 'Yes' },
-    { id: 'no', name: 'No' },
-  ];
-
   const isParkingAvailable = useWatch({ control, name: 'parkingSpace' });
   const isWaterPurifierAvailable = useWatch({
     control,
     name: 'waterPurifierAvailable',
-  });
-  const isResidentialQuartersAvailable = useWatch({
-    control,
-    name: 'residentialQuartersAvailable',
-  });
-  const isObjectionToInfoPublic = useWatch({
-    control,
-    name: 'objectionToInfoPublic',
   });
   const isTransportAvailable = useWatch({
     control,
@@ -53,7 +41,7 @@ export default function ProfileOthersStep({
             name="parkingSpace"
             control={control}
             placeholder="Select"
-            data={yesNoOptions}
+            data={yesNoNaOptions}
             textField="name"
             valueField="id"
             errorMessage={formState.errors.parkingSpace?.message as string}
@@ -63,7 +51,7 @@ export default function ProfileOthersStep({
             name="drinkingWaterAvailable"
             control={control}
             placeholder="Select"
-            data={yesNoOptions}
+            data={yesNoNaOptions}
             textField="name"
             valueField="id"
             errorMessage={
@@ -90,7 +78,7 @@ export default function ProfileOthersStep({
               name="waterPurifierAvailable"
               control={control}
               placeholder="Select"
-              data={yesNoOptions}
+              data={yesNoNaOptions}
               textField="name"
               valueField="id"
               errorMessage={
@@ -102,7 +90,7 @@ export default function ProfileOthersStep({
               name="cctvAvailable"
               control={control}
               placeholder="Select"
-              data={yesNoOptions}
+              data={yesNoNaOptions}
               textField="name"
               valueField="id"
               errorMessage={formState.errors.cctvAvailable?.message as string}
@@ -131,7 +119,7 @@ export default function ProfileOthersStep({
               name="transportAvailable"
               control={control}
               placeholder="Select"
-              data={yesNoOptions}
+              data={yesNoNaOptions}
               textField="name"
               valueField="id"
               errorMessage={
@@ -162,189 +150,6 @@ export default function ProfileOthersStep({
         </div>
       </FormCard>
 
-      <FormCard title="NEIGHBOURHOOD & RESIDENTIAL" icon="home">
-        <FormGrid columns={2}>
-          <DropDownList
-            label="Neighbour complaints of recurring nuisance?"
-            name="neighbourComplaints"
-            control={control}
-            placeholder="Select"
-            data={yesNoOptions}
-            textField="name"
-            valueField="id"
-            errorMessage={
-              formState.errors.neighbourComplaints?.message as string
-            }
-          />
-          <TextBox
-            label="Neighbourhood Opinion / Remark"
-            placeholder="Enter Remarks"
-            {...register('neighbourComplaintsRemarks')}
-            errorMessage={
-              formState.errors.neighbourComplaintsRemarks?.message as string
-            }
-          />
-          <DropDownList
-            label="Residential Quarters Available / Provisioned?"
-            name="residentialQuartersAvailable"
-            control={control}
-            placeholder="Select"
-            data={yesNoOptions}
-            textField="name"
-            valueField="id"
-            errorMessage={
-              formState.errors.residentialQuartersAvailable?.message as string
-            }
-          />
-          {isResidentialQuartersAvailable === 'yes' && (
-            <TextBox
-              label="Residential Quarters Details"
-              placeholder="Details"
-              {...register('residentialQuartersDetails')}
-              errorMessage={
-                formState.errors.residentialQuartersDetails?.message as string
-              }
-            />
-          )}
-          <DropDownList
-            label="Does the society's office bearers or college management object to the submitted information being made public for transparency?"
-            name="objectionToInfoPublic"
-            control={control}
-            placeholder="Select"
-            data={yesNoOptions}
-            textField="name"
-            valueField="id"
-            errorMessage={
-              formState.errors.objectionToInfoPublic?.message as string
-            }
-          />
-          {isObjectionToInfoPublic === 'yes' && (
-            <TextBox
-              label="Transparency Remark"
-              placeholder="Remarks"
-              {...register('transparencyRemarks')}
-              errorMessage={
-                formState.errors.transparencyRemarks?.message as string
-              }
-            />
-          )}
-        </FormGrid>
-      </FormCard>
-
-      <FormCard title="SAFETY NORMS" icon="shield">
-        <FormGrid columns={1}>
-          <DropDownList
-            label="Safety Guards Available?"
-            name="safetyGuardsAvailable"
-            control={control}
-            placeholder="Select"
-            data={yesNoOptions}
-            textField="name"
-            valueField="id"
-            errorMessage={
-              formState.errors.safetyGuardsAvailable?.message as string
-            }
-          />
-        </FormGrid>
-
-        <div className="mt-6">
-          <h3 className="text-sm font-semibold text-gray-700 border-b pb-2 mb-4">
-            Fire Safety
-          </h3>
-          <FormGrid columns={3}>
-            <DropDownList
-              label="Fire Fighting Facility?"
-              name="fireFightingFacility"
-              control={control}
-              placeholder="Select"
-              data={yesNoOptions}
-              textField="name"
-              valueField="id"
-              errorMessage={
-                formState.errors.fireFightingFacility?.message as string
-              }
-            />
-            <DropDownList
-              label="Fire Extinguishers?"
-              name="fireExtinguishers"
-              control={control}
-              placeholder="Select"
-              data={yesNoOptions}
-              textField="name"
-              valueField="id"
-              errorMessage={
-                formState.errors.fireExtinguishers?.message as string
-              }
-            />
-            <DropDownList
-              label="Fire Alarm System?"
-              name="fireAlarmSystem"
-              control={control}
-              placeholder="Select"
-              data={yesNoOptions}
-              textField="name"
-              valueField="id"
-              errorMessage={formState.errors.fireAlarmSystem?.message as string}
-            />
-          </FormGrid>
-          <div className="mt-4">
-            <FileUpload
-              label="Fire NOC Document"
-              name="fireNocDocument"
-              control={control}
-              mode="file"
-              accept=".pdf,image/*"
-              uploadNote="Upload the Fire NOC issued by the fire department"
-              errorMessage={formState.errors.fireNocDocument?.message as string}
-            />
-          </div>
-        </div>
-
-        <div className="mt-6">
-          <h3 className="text-sm font-semibold text-gray-700 border-b pb-2 mb-4">
-            Medical Safety
-          </h3>
-          <FormGrid columns={3}>
-            <DropDownList
-              label="Medical Attendant Available?"
-              name="medicalAttendantAvailable"
-              control={control}
-              placeholder="Select"
-              data={yesNoOptions}
-              textField="name"
-              valueField="id"
-              errorMessage={
-                formState.errors.medicalAttendantAvailable?.message as string
-              }
-            />
-            <DropDownList
-              label="Emergency Medicine Stock?"
-              name="emergencyMedicineStock"
-              control={control}
-              placeholder="Select"
-              data={yesNoOptions}
-              textField="name"
-              valueField="id"
-              errorMessage={
-                formState.errors.emergencyMedicineStock?.message as string
-              }
-            />
-            <DropDownList
-              label="First Aid Facility?"
-              name="firstAidFacility"
-              control={control}
-              placeholder="Select"
-              data={yesNoOptions}
-              textField="name"
-              valueField="id"
-              errorMessage={
-                formState.errors.firstAidFacility?.message as string
-              }
-            />
-          </FormGrid>
-        </div>
-      </FormCard>
-
       <FormCard title="ACCESSIBILITY / DIVYANG FACILITIES" icon="users">
         <FormGrid columns={2}>
           <DropDownList
@@ -352,7 +157,7 @@ export default function ProfileOthersStep({
             name="rampAvailable"
             control={control}
             placeholder="Select"
-            data={yesNoOptions}
+            data={yesNoNaOptions}
             textField="name"
             valueField="id"
             errorMessage={formState.errors.rampAvailable?.message as string}
@@ -362,7 +167,7 @@ export default function ProfileOthersStep({
             name="liftAvailable"
             control={control}
             placeholder="Select"
-            data={yesNoOptions}
+            data={yesNoNaOptions}
             textField="name"
             valueField="id"
             errorMessage={formState.errors.liftAvailable?.message as string}
@@ -372,7 +177,7 @@ export default function ProfileOthersStep({
             name="accessibleToilet"
             control={control}
             placeholder="Select"
-            data={yesNoOptions}
+            data={yesNoNaOptions}
             textField="name"
             valueField="id"
             errorMessage={formState.errors.accessibleToilet?.message as string}
@@ -382,7 +187,7 @@ export default function ProfileOthersStep({
             name="accessibleClassroom"
             control={control}
             placeholder="Select"
-            data={yesNoOptions}
+            data={yesNoNaOptions}
             textField="name"
             valueField="id"
             errorMessage={

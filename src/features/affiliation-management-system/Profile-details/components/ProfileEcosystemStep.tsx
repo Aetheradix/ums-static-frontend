@@ -7,6 +7,7 @@ import { Grid } from 'shared/components/grid';
 import { Modal } from 'shared/components/popups';
 import { FormCard, FormGrid } from 'shared/new-components';
 import type { ProfileDetailsFormData } from './form.hook';
+import { yesNoNaOptions } from './options';
 
 interface ProfileEcosystemStepProps {
   register: (name: Path<ProfileDetailsFormData>) => {
@@ -396,10 +397,7 @@ export default function ProfileEcosystemStep({
                   name={`teachingStaff.${editingStaffIndex}.collegeCode28`}
                   control={control}
                   placeholder="Select"
-                  data={[
-                    { id: 'yes', name: 'Yes' },
-                    { id: 'no', name: 'No' },
-                  ]}
+                  data={yesNoNaOptions}
                   textField="name"
                   valueField="id"
                   errorMessage={

@@ -128,11 +128,6 @@ export interface ProfileDetailsFormData {
 
   buildingType: string;
   totalArea: string;
-  isRentedBuilding: string;
-  rentAgreementDocument: any;
-  registryDocument: any;
-  buildingKhasraDocument: any;
-  leaseDeedDocument: any;
   provisionToConstruct: string;
   accommodationDetails: string;
   accommodationPhoto: any;
@@ -147,8 +142,6 @@ export interface ProfileDetailsFormData {
   classroomDetails: string;
   securityProblems: string;
   parkingSpace: string;
-  neighbourComplaints: string;
-  neighbourComplaintsRemarks: string;
   sharedCampus: string;
   sharedCampusArea: string;
 
@@ -189,15 +182,6 @@ export interface ProfileDetailsFormData {
   totalHostelCapacity: string;
   hostels: HostelDetail[];
 
-  // Step 5: Infrastructure (Furniture)
-  tablesCount: string;
-  chairsCount: string;
-  studentDesksCount: string;
-  studentBenchesCount: string;
-  boardAvailable: string;
-  boardQty: string;
-  almirahsCount: string;
-
   // Step 6: Teachers & Institutions
   nonTeachingStaff: NonTeachingStaff[];
 
@@ -211,6 +195,18 @@ export interface ProfileDetailsFormData {
   transportCount: string;
   transportPhotos: any[];
   safetyGuardsAvailable: string;
+  guardArrangement: string;
+  selfGuardsCount: string;
+  selfGuardSupervisorName: string;
+  selfGuardContactNumber: string;
+  selfGuardShiftDetails: string;
+  agencyName: string;
+  agencyLicenseNo: string;
+  agencyContactPerson: string;
+  agencyContactNumber: string;
+  agencyGuardsCount: string;
+  agencyAddress: string;
+  agencyAgreementDocument: any;
   fireExtinguishers: string;
   fireAlarmSystem: string;
   fireNocDocument: any;
@@ -226,6 +222,7 @@ export interface ProfileDetailsFormData {
   annualProjectedIncome: string;
   regularBooksMaintained: string;
   accountsAudited: string;
+  latestAuditReport: any;
 
   statutoryConditions: string;
   sessionPermissionGranted: string;
@@ -236,25 +233,14 @@ export interface ProfileDetailsFormData {
   endowmentFundDetails: string;
   endowmentFundDeposit: string;
   statutoryNormsAdhered: string;
-  feeStructureAdhered: string;
-  reservationNormsFollowed: string;
   statutoryNormsRemarks: string;
-
-  // Section 11: Computers
-  latestComputers: string;
-  oldComputers: string;
-  printers: string;
-  scanners: string;
-  internetAvailable: string;
-  internetConnectionType: string;
-  minimumInternetSpeed: string;
-  computerTrainedStaff: string;
-  computerStudentRatio: string;
-  workingComputers: string;
-  downTime: string;
-  licensedSoftwareAvailable: string;
-  packagesInUse: string;
-  futurePlansComputers: string;
+  aisheRegistered: string;
+  aisheNumber: string;
+  aisheCertificate: any;
+  naacAccredited: string;
+  naacYear: string;
+  naacValidity: string;
+  naacCycle: string;
 
   // Section 12: Equipment & Lab
   labAvailableAsPerNorms: string;
@@ -268,13 +254,9 @@ export interface ProfileDetailsFormData {
   majorInstrumentsDetails: string;
 
   // Section 13: Miscellaneous
-  residentialQuartersAvailable: string;
-  residentialQuartersDetails: string;
   quarterDetails: string;
   guestHouseAvailable: string;
   seminarHallAvailable: string;
-  objectionToInfoPublic: string;
-  transparencyRemarks: string;
 
   // Document Uploads
   nocDocument: any;
@@ -291,6 +273,7 @@ export interface ProfileDetailsFormData {
   dateOfCertification: Date | null;
   principalSignature: any;
   managementSignature: any;
+  notarisedStampPaper: any;
   isDeclared: boolean;
 }
 
@@ -453,11 +436,6 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
 
   buildingType: o.string().allow('', null),
   totalArea: o.string().allow('', null),
-  isRentedBuilding: o.string().allow('', null),
-  rentAgreementDocument: o.any().allow(null),
-  registryDocument: o.any().allow(null),
-  buildingKhasraDocument: o.any().allow(null),
-  leaseDeedDocument: o.any().allow(null),
   provisionToConstruct: o.string().allow('', null),
   accommodationDetails: o.string().allow('', null),
   accommodationPhoto: o.any().allow(null),
@@ -471,8 +449,6 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
   classroomDetails: o.string().allow('', null),
   securityProblems: o.string().allow('', null),
   parkingSpace: o.string().allow('', null),
-  neighbourComplaints: o.string().allow('', null),
-  neighbourComplaintsRemarks: o.string().allow('', null),
   sharedCampus: o.string().allow('', null),
   sharedCampusArea: o.string().allow('', null),
 
@@ -513,14 +489,6 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
   totalHostelCapacity: o.string().allow('', null),
   hostels: Joi.array().items(hostelSchema),
 
-  tablesCount: o.string().allow('', null),
-  chairsCount: o.string().allow('', null),
-  studentDesksCount: o.string().allow('', null),
-  studentBenchesCount: o.string().allow('', null),
-  boardAvailable: o.string().allow('', null),
-  boardQty: o.string().allow('', null),
-  almirahsCount: o.string().allow('', null),
-
   nonTeachingStaff: Joi.array().items(nonTeachingStaffSchema),
 
   parkingPhoto: o.any().allow(null),
@@ -532,6 +500,18 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
   transportCount: o.string().allow('', null),
   transportPhotos: o.any().allow(null),
   safetyGuardsAvailable: o.string().allow('', null),
+  guardArrangement: o.string().allow('', null),
+  selfGuardsCount: o.string().allow('', null),
+  selfGuardSupervisorName: o.string().allow('', null),
+  selfGuardContactNumber: o.string().allow('', null),
+  selfGuardShiftDetails: o.string().allow('', null),
+  agencyName: o.string().allow('', null),
+  agencyLicenseNo: o.string().allow('', null),
+  agencyContactPerson: o.string().allow('', null),
+  agencyContactNumber: o.string().allow('', null),
+  agencyGuardsCount: o.string().allow('', null),
+  agencyAddress: o.string().allow('', null),
+  agencyAgreementDocument: o.any().allow(null),
   fireExtinguishers: o.string().allow('', null),
   fireAlarmSystem: o.string().allow('', null),
   fireNocDocument: o.any().allow(null),
@@ -546,6 +526,7 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
   annualProjectedIncome: o.string().allow('', null),
   regularBooksMaintained: o.string().allow('', null),
   accountsAudited: o.string().allow('', null),
+  latestAuditReport: o.any().allow(null),
 
   statutoryConditions: o.string().allow('', null),
   sessionPermissionGranted: o.string().allow('', null),
@@ -556,24 +537,14 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
   endowmentFundDetails: o.string().allow('', null),
   endowmentFundDeposit: o.string().allow('', null),
   statutoryNormsAdhered: o.string().allow('', null),
-  feeStructureAdhered: o.string().allow('', null),
-  reservationNormsFollowed: o.string().allow('', null),
   statutoryNormsRemarks: o.string().allow('', null),
-
-  latestComputers: o.string().allow('', null),
-  oldComputers: o.string().allow('', null),
-  printers: o.string().allow('', null),
-  scanners: o.string().allow('', null),
-  internetAvailable: o.string().allow('', null),
-  internetConnectionType: o.string().allow('', null),
-  minimumInternetSpeed: o.string().allow('', null),
-  computerTrainedStaff: o.string().allow('', null),
-  computerStudentRatio: o.string().allow('', null),
-  workingComputers: o.string().allow('', null),
-  downTime: o.string().allow('', null),
-  licensedSoftwareAvailable: o.string().allow('', null),
-  packagesInUse: o.string().allow('', null),
-  futurePlansComputers: o.string().allow('', null),
+  aisheRegistered: o.string().allow('', null),
+  aisheNumber: o.string().allow('', null),
+  aisheCertificate: o.any().allow(null),
+  naacAccredited: o.string().allow('', null),
+  naacYear: o.string().allow('', null),
+  naacValidity: o.string().allow('', null),
+  naacCycle: o.string().allow('', null),
 
   labAvailableAsPerNorms: o.string().allow('', null),
   equipmentLabFloorSpace: o.string().allow('', null),
@@ -584,14 +555,9 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
   fireFightingFacility: o.string().allow('', null),
   otherMajorInstrumentsAvailable: o.string().allow('', null),
   majorInstrumentsDetails: o.string().allow('', null),
-
-  residentialQuartersAvailable: o.string().allow('', null),
-  residentialQuartersDetails: o.string().allow('', null),
   quarterDetails: o.string().allow('', null),
   guestHouseAvailable: o.string().allow('', null),
   seminarHallAvailable: o.string().allow('', null),
-  objectionToInfoPublic: o.string().allow('', null),
-  transparencyRemarks: o.string().allow('', null),
 
   nocDocument: o.any().allow(null),
   councilApprovalsDocument: o.any().allow(null),
@@ -606,6 +572,7 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
   dateOfCertification: o.any().allow(null),
   principalSignature: o.any().allow(null),
   managementSignature: o.any().allow(null),
+  notarisedStampPaper: o.any().allow(null),
   isDeclared: o.boolean().allow(null, false),
 }));
 
@@ -673,11 +640,6 @@ export function useProfileDetailsForm() {
 
       buildingType: '',
       totalArea: '',
-      isRentedBuilding: '',
-      rentAgreementDocument: null,
-      registryDocument: null,
-      buildingKhasraDocument: null,
-      leaseDeedDocument: null,
       provisionToConstruct: '',
       accommodationDetails: '',
       accommodationPhoto: null,
@@ -691,8 +653,6 @@ export function useProfileDetailsForm() {
       classroomDetails: '',
       securityProblems: '',
       parkingSpace: '',
-      neighbourComplaints: '',
-      neighbourComplaintsRemarks: '',
       sharedCampus: '',
       sharedCampusArea: '',
       libraryBooksCount: '',
@@ -728,13 +688,6 @@ export function useProfileDetailsForm() {
       girlsHostelsCount: '',
       totalHostelCapacity: '',
       hostels: [],
-      tablesCount: '',
-      chairsCount: '',
-      studentDesksCount: '',
-      studentBenchesCount: '',
-      boardAvailable: '',
-      boardQty: '',
-      almirahsCount: '',
       nonTeachingStaff: [],
       parkingPhoto: null,
       drinkingWaterAvailable: '',
@@ -745,6 +698,18 @@ export function useProfileDetailsForm() {
       transportCount: '',
       transportPhotos: [],
       safetyGuardsAvailable: '',
+      guardArrangement: '',
+      selfGuardsCount: '',
+      selfGuardSupervisorName: '',
+      selfGuardContactNumber: '',
+      selfGuardShiftDetails: '',
+      agencyName: '',
+      agencyLicenseNo: '',
+      agencyContactPerson: '',
+      agencyContactNumber: '',
+      agencyGuardsCount: '',
+      agencyAddress: '',
+      agencyAgreementDocument: null,
       fireExtinguishers: '',
       fireAlarmSystem: '',
       fireNocDocument: null,
@@ -758,6 +723,7 @@ export function useProfileDetailsForm() {
       annualProjectedIncome: '',
       regularBooksMaintained: '',
       accountsAudited: '',
+      latestAuditReport: null,
       statutoryConditions: '',
       sessionPermissionGranted: '',
       mpGovtPermission: '',
@@ -766,23 +732,14 @@ export function useProfileDetailsForm() {
       endowmentFundDetails: '',
       endowmentFundDeposit: '',
       statutoryNormsAdhered: '',
-      feeStructureAdhered: '',
-      reservationNormsFollowed: '',
       statutoryNormsRemarks: '',
-      latestComputers: '',
-      oldComputers: '',
-      printers: '',
-      scanners: '',
-      internetAvailable: '',
-      internetConnectionType: '',
-      minimumInternetSpeed: '',
-      computerTrainedStaff: '',
-      computerStudentRatio: '',
-      workingComputers: '',
-      downTime: '',
-      licensedSoftwareAvailable: '',
-      packagesInUse: '',
-      futurePlansComputers: '',
+      aisheRegistered: '',
+      aisheNumber: '',
+      aisheCertificate: null,
+      naacAccredited: '',
+      naacYear: '',
+      naacValidity: '',
+      naacCycle: '',
       labAvailableAsPerNorms: '',
       equipmentLabFloorSpace: '',
       equipmentDescription: '',
@@ -792,10 +749,6 @@ export function useProfileDetailsForm() {
       fireFightingFacility: '',
       otherMajorInstrumentsAvailable: '',
       majorInstrumentsDetails: '',
-      residentialQuartersAvailable: '',
-      residentialQuartersDetails: '',
-      objectionToInfoPublic: '',
-      transparencyRemarks: '',
 
       nocDocument: null,
       councilApprovalsDocument: null,
@@ -809,6 +762,7 @@ export function useProfileDetailsForm() {
       dateOfCertification: null,
       principalSignature: null,
       managementSignature: null,
+      notarisedStampPaper: null,
       isDeclared: false,
     },
   });
