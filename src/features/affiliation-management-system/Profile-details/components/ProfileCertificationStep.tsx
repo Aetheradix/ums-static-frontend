@@ -71,6 +71,17 @@ export default function ProfileCertificationStep({
               }
             />
           </FormGrid>
+          <FileUpload
+            label="Notarised Stamp Paper of Rs. 1,000"
+            name="notarisedStampPaper"
+            control={control}
+            mode="file"
+            accept=".pdf,image/*"
+            uploadNote="Upload the scanned copy of the notarised stamp paper of Rs. 1,000"
+            errorMessage={
+              formState.errors.notarisedStampPaper?.message as string
+            }
+          />
         </div>
       </FormCard>
 

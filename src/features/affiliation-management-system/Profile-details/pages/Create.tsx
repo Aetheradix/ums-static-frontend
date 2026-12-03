@@ -8,7 +8,6 @@ import ProfileComplianceStep from '../components/ProfileComplianceStep';
 import ProfileEcosystemStep from '../components/ProfileEcosystemStep';
 import ProfileFacilitiesStep from '../components/ProfileFacilitiesStep';
 import ProfileFeePaymentStep from '../components/ProfileFeePaymentStep';
-import ProfileInfraDetailsStep from '../components/ProfileInfraDetailsStep';
 import ProfileInstitutionalStep from '../components/ProfileInstitutionalStep';
 import ProfileLandBuildingStep from '../components/ProfileLandBuildingStep';
 import ProfileOthersStep from '../components/ProfileOthersStep';
@@ -110,17 +109,6 @@ export default function Create() {
           labsArray={labsArray}
           hostelsArray={hostelsArray}
           trigger={trigger as any}
-        />
-      ),
-    },
-    {
-      label: 'Infrastructure',
-      icon: 'desktop',
-      content: (
-        <ProfileInfraDetailsStep
-          register={register}
-          control={control}
-          formState={formState}
         />
       ),
     },

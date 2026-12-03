@@ -11,15 +11,29 @@ import {
   StatusBadge,
 } from 'shared/new-components';
 import { Button } from 'shared/components/buttons';
-import { DatePicker, FileUpload, TextBox } from 'shared/components/forms';
+import {
+  DatePicker,
+  DropDownList,
+  FileUpload,
+  TextBox,
+} from 'shared/components/forms';
 import { Grid } from 'shared/components/grid';
 import GridActionButtons from 'shared/components/grid/GridActionButtons';
 import { Loader } from 'shared/components/progress';
 import { useCollegeRegistrationByIdQuery } from '../../college-registration-approval/queries';
 import { formatDate } from 'shared/utils/dateUtils';
 
+export type InspectionMemberRole = 'Chairperson' | 'Coordinator' | 'Member';
+
+const memberRoleOptions: { id: InspectionMemberRole; name: string }[] = [
+  { id: 'Chairperson', name: 'Chairperson' },
+  { id: 'Coordinator', name: 'Coordinator' },
+  { id: 'Member', name: 'Member' },
+];
+
 export interface InspectionMember {
   name: string;
+  role: InspectionMemberRole | '';
   contactNumber: string;
   designation: string;
   department: string;
@@ -27,6 +41,7 @@ export interface InspectionMember {
 
 const emptyMember: InspectionMember = {
   name: '',
+  role: '',
   contactNumber: '',
   designation: '',
   department: '',
@@ -70,24 +85,28 @@ const MOCK_DATA: CollegeAssignment[] = [
     members: [
       {
         name: 'Dr. A. Sharma',
+        role: 'Chairperson',
         contactNumber: '9876543210',
         designation: 'Professor',
         department: 'Physics',
       },
       {
         name: 'Prof. K. Singh',
+        role: 'Coordinator',
         contactNumber: '9876543211',
         designation: 'Associate Professor',
         department: 'Chemistry',
       },
       {
         name: 'Dr. Meena Patel',
+        role: 'Member',
         contactNumber: '9876543212',
         designation: 'Associate Professor',
         department: 'Mathematics',
       },
       {
         name: 'Prof. Rajesh Verma',
+        role: 'Member',
         contactNumber: '9876543213',
         designation: 'Professor',
         department: 'English',
@@ -115,6 +134,7 @@ export default function InspectionAssignmentList() {
     useState<InspectionMember>(emptyMember);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [memberError, setMemberError] = useState<string | null>(null);
+  const [roleError, setRoleError] = useState<string | null>(null);
   const [inspectionOrder, setInspectionOrder] = useState<File | string | null>(
     null
   );
@@ -148,6 +168,7 @@ export default function InspectionAssignmentList() {
       setMembers(
         parts.map(name => ({
           name,
+          role: '' as const,
           contactNumber: '',
           designation: '',
           department: '',
@@ -159,6 +180,7 @@ export default function InspectionAssignmentList() {
     setCurrentMember(emptyMember);
     setEditingIndex(null);
     setMemberError(null);
+    setRoleError(null);
     setInspectionOrder(existing?.inspectionOrder || null);
     setInspectionDate(
       existing?.inspectionDate ? new Date(existing.inspectionDate) : undefined
@@ -171,8 +193,16 @@ export default function InspectionAssignmentList() {
     setCurrentMember(emptyMember);
     setEditingIndex(null);
     setMemberError(null);
+    setRoleError(null);
     setInspectionOrder(null);
     setInspectionDate(undefined);
+  };
+
+  const handleMemberRoleChange = (
+    index: number,
+    role: InspectionMemberRole
+  ) => {
+    setMembers(prev => prev.map((m, i) => (i === index ? { ...m, role } : m)));
   };
 
   const handleAddMoreMember = () => {
@@ -180,8 +210,13 @@ export default function InspectionAssignmentList() {
       setMemberError('Member name is required');
       return;
     }
+    if (!currentMember.role) {
+      setRoleError('Role is required');
+      return;
+    }
 
     setMemberError(null);
+    setRoleError(null);
 
     if (editingIndex !== null) {
       setMembers(prev => {
@@ -201,6 +236,7 @@ export default function InspectionAssignmentList() {
     setEditingIndex(index);
     setCurrentMember(members[index]);
     setMemberError(null);
+    setRoleError(null);
   };
 
   const handleRemoveMember = (index: number) => {
@@ -217,6 +253,7 @@ export default function InspectionAssignmentList() {
     setEditingIndex(null);
     setCurrentMember(emptyMember);
     setMemberError(null);
+    setRoleError(null);
   };
 
   const currentMemberHasName = Boolean(currentMember.name.trim());
@@ -228,6 +265,10 @@ export default function InspectionAssignmentList() {
   const handleSubmitAssign = () => {
     const finalMembers = [...members];
     if (currentMember.name.trim()) {
+      if (!currentMember.role) {
+        setRoleError('Role is required');
+        return;
+      }
       if (editingIndex !== null) {
         finalMembers[editingIndex] = currentMember;
       } else {
@@ -246,7 +287,7 @@ export default function InspectionAssignmentList() {
 
     const teamSummary = finalMembers
       .map(m => {
-        const details = [m.designation, m.department]
+        const details = [m.role, m.designation, m.department]
           .filter(Boolean)
           .join(' - ');
         return details ? `${m.name} (${details})` : m.name;
@@ -500,6 +541,24 @@ export default function InspectionAssignmentList() {
                   errorMessage={memberError || undefined}
                 />
 
+                <DropDownList
+                  label="Role"
+                  placeholder="Select Role"
+                  data={memberRoleOptions}
+                  textField="name"
+                  valueField="id"
+                  value={currentMember.role}
+                  onChange={val => {
+                    setCurrentMember(prev => ({
+                      ...prev,
+                      role: (val as InspectionMemberRole) || '',
+                    }));
+                    if (roleError) setRoleError(null);
+                  }}
+                  required
+                  errorMessage={roleError || undefined}
+                />
+
                 <TextBox
                   label="Contact Number"
                   placeholder="e.g. 9876543210"
@@ -587,6 +646,27 @@ export default function InspectionAssignmentList() {
                     <span className="font-medium text-slate-900">
                       {item.name}
                     </span>
+                  ),
+                },
+                {
+                  header: 'ROLE',
+                  width: '190px',
+                  cell: (item: any) => (
+                    <DropDownList
+                      placeholder="Select Role"
+                      data={memberRoleOptions}
+                      textField="name"
+                      valueField="id"
+                      filter={false}
+                      appendTo={document.body}
+                      value={item.role}
+                      onChange={val =>
+                        handleMemberRoleChange(
+                          item.originalIndex,
+                          val as InspectionMemberRole
+                        )
+                      }
+                    />
                   ),
                 },
                 {

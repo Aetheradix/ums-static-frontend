@@ -13,6 +13,7 @@ import { Modal } from 'shared/components/popups';
 import { FormCard, FormGrid } from 'shared/new-components';
 import { LAB_TYPE_DATA } from '../../settings/lab-type/data';
 import type { ProfileDetailsFormData } from './form.hook';
+import { yesNoNaOptions } from './options';
 
 interface ProfileFacilitiesStepProps {
   register: (name: Path<ProfileDetailsFormData>) => {
@@ -58,11 +59,6 @@ export default function ProfileFacilitiesStep({
   const [editingHostelIndex, setEditingHostelIndex] = useState<number | null>(
     null
   );
-
-  const yesNoOptions = [
-    { id: 'yes', name: 'Yes' },
-    { id: 'no', name: 'No' },
-  ];
 
   const labsWatch = useWatch({ control, name: 'labs' });
   const hostelsWatch = useWatch({ control, name: 'hostels' });
@@ -112,7 +108,7 @@ export default function ProfileFacilitiesStep({
             name="requiredClassrooms"
             control={control}
             placeholder="Select"
-            data={yesNoOptions}
+            data={yesNoNaOptions}
             textField="name"
             valueField="id"
             errorMessage={
@@ -124,7 +120,7 @@ export default function ProfileFacilitiesStep({
             name="accessibleToPublic"
             control={control}
             placeholder="Select"
-            data={yesNoOptions}
+            data={yesNoNaOptions}
             textField="name"
             valueField="id"
             errorMessage={
@@ -139,7 +135,7 @@ export default function ProfileFacilitiesStep({
             name="securityProblems"
             control={control}
             placeholder="Select"
-            data={yesNoOptions}
+            data={yesNoNaOptions}
             textField="name"
             valueField="id"
             errorMessage={formState.errors.securityProblems?.message as string}
@@ -164,7 +160,7 @@ export default function ProfileFacilitiesStep({
             name="laboratoryRequired"
             control={control}
             placeholder="Select"
-            data={yesNoOptions}
+            data={yesNoNaOptions}
             textField="name"
             valueField="id"
             errorMessage={
@@ -196,7 +192,7 @@ export default function ProfileFacilitiesStep({
                   {
                     header: 'EXCLUSIVE FOR COURSE',
                     cell: (item: any) =>
-                      yesNoOptions.find(o => o.id === item.labExclusive)
+                      yesNoNaOptions.find(o => o.id === item.labExclusive)
                         ?.name ||
                       item.labExclusive ||
                       '',
@@ -305,7 +301,7 @@ export default function ProfileFacilitiesStep({
                   name={`labs.${editingLabIndex}.labExclusive`}
                   control={control}
                   placeholder="Select"
-                  data={yesNoOptions}
+                  data={yesNoNaOptions}
                   textField="name"
                   valueField="id"
                   errorMessage={
@@ -378,7 +374,7 @@ export default function ProfileFacilitiesStep({
               name="libraryBuildingAvailable"
               control={control}
               placeholder="Select"
-              data={yesNoOptions}
+              data={yesNoNaOptions}
               textField="name"
               valueField="id"
               errorMessage={
@@ -391,7 +387,7 @@ export default function ProfileFacilitiesStep({
                 name="libraryStaffAvailable"
                 control={control}
                 placeholder="Select"
-                data={yesNoOptions}
+                data={yesNoNaOptions}
                 textField="name"
                 valueField="id"
                 errorMessage={
@@ -443,7 +439,7 @@ export default function ProfileFacilitiesStep({
                 name="booksIssuedRegularly"
                 control={control}
                 placeholder="Select"
-                data={yesNoOptions}
+                data={yesNoNaOptions}
                 textField="name"
                 valueField="id"
                 errorMessage={
@@ -455,7 +451,7 @@ export default function ProfileFacilitiesStep({
                 name="booksRelevant"
                 control={control}
                 placeholder="Select"
-                data={yesNoOptions}
+                data={yesNoNaOptions}
                 textField="name"
                 valueField="id"
                 errorMessage={formState.errors.booksRelevant?.message as string}
@@ -490,7 +486,7 @@ export default function ProfileFacilitiesStep({
               name="journalsSubscribed"
               control={control}
               placeholder="Select"
-              data={yesNoOptions}
+              data={yesNoNaOptions}
               textField="name"
               valueField="id"
               errorMessage={
@@ -512,7 +508,7 @@ export default function ProfileFacilitiesStep({
                   name="latestJournalIssues"
                   control={control}
                   placeholder="Select"
-                  data={yesNoOptions}
+                  data={yesNoNaOptions}
                   textField="name"
                   valueField="id"
                   errorMessage={
@@ -535,7 +531,7 @@ export default function ProfileFacilitiesStep({
                 name="readingRoomAvailable"
                 control={control}
                 placeholder="Select"
-                data={yesNoOptions}
+                data={yesNoNaOptions}
                 textField="name"
                 valueField="id"
                 errorMessage={
@@ -591,7 +587,7 @@ export default function ProfileFacilitiesStep({
             name="sportsFacilityAvailable"
             control={control}
             placeholder="Select"
-            data={yesNoOptions}
+            data={yesNoNaOptions}
             textField="name"
             valueField="id"
             errorMessage={
@@ -609,7 +605,7 @@ export default function ProfileFacilitiesStep({
                 name="adequateForStudents"
                 control={control}
                 placeholder="Select"
-                data={yesNoOptions}
+                data={yesNoNaOptions}
                 textField="name"
                 valueField="id"
                 errorMessage={
@@ -621,7 +617,7 @@ export default function ProfileFacilitiesStep({
                 name="playgroundAvailable"
                 control={control}
                 placeholder="Select"
-                data={yesNoOptions}
+                data={yesNoNaOptions}
                 textField="name"
                 valueField="id"
                 errorMessage={
@@ -633,7 +629,7 @@ export default function ProfileFacilitiesStep({
                 name="outdoorGamesFacility"
                 control={control}
                 placeholder="Select"
-                data={yesNoOptions}
+                data={yesNoNaOptions}
                 textField="name"
                 valueField="id"
                 errorMessage={
@@ -645,7 +641,7 @@ export default function ProfileFacilitiesStep({
                 name="outdoorFacilitiesInUse"
                 control={control}
                 placeholder="Select"
-                data={yesNoOptions}
+                data={yesNoNaOptions}
                 textField="name"
                 valueField="id"
                 errorMessage={
@@ -657,7 +653,7 @@ export default function ProfileFacilitiesStep({
                 name="sportsConsumablesProvided"
                 control={control}
                 placeholder="Select"
-                data={yesNoOptions}
+                data={yesNoNaOptions}
                 textField="name"
                 valueField="id"
                 errorMessage={
@@ -690,7 +686,7 @@ export default function ProfileFacilitiesStep({
             name="hostelAvailable"
             control={control}
             placeholder="Select"
-            data={yesNoOptions}
+            data={yesNoNaOptions}
             textField="name"
             valueField="id"
             errorMessage={formState.errors.hostelAvailable?.message as string}

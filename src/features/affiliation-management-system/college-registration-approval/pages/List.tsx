@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from 'shared/components/buttons';
 import GridActionButtons from 'shared/components/grid/GridActionButtons';
 import { Loader } from 'shared/components/progress';
@@ -21,6 +21,7 @@ import {
   useCollegeRegistrationApprovalsQuery,
   useCollegeRegistrationByIdQuery,
 } from '../queries';
+import { printElement } from '../printPreview';
 import './RegistrationApproval.css';
 
 type ApprovalItem = AffiliationManagementSystem.CollegeRegistrationApprovalItem;
@@ -65,6 +66,15 @@ export default function List() {
   } = useRegistrationApprovalForm();
 
   const [previewId, setPreviewId] = useState<number | null>(null);
+  const previewContentRef = useRef<HTMLDivElement>(null);
+
+  const handlePrintPreview = () => {
+    if (!previewContentRef.current) return;
+    printElement(
+      previewContentRef.current,
+      `College Registration - ${selectedApproval?.applicationNumber || selectedApproval?.collegeName || 'Preview'}`
+    );
+  };
 
   const { data: previewData, isLoading: isPreviewLoading } =
     useCollegeRegistrationByIdQuery(previewId);
@@ -374,6 +384,14 @@ export default function List() {
               onClick={handleClosePreview}
             />
 
+            <Button
+              label="Print"
+              icon="print"
+              variant="outlined"
+              disabled={isPreviewLoading || !previewData}
+              onClick={handlePrintPreview}
+            />
+
             {isSelectedApprovalPending && (
               <>
                 {isAnySectionRejected ? (
@@ -411,7 +429,7 @@ export default function List() {
         {isPreviewLoading ? (
           <Loader />
         ) : preview ? (
-          <div className="registration-preview-content">
+          <div className="registration-preview-content" ref={previewContentRef}>
             <PreviewSummary
               items={[
                 {
