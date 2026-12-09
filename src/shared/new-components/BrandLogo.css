@@ -1,0 +1,82 @@
+@reference "tailwindcss";
+
+.brand-logo {
+  @apply inline-flex items-center gap-2.5 shrink-0 select-none;
+}
+
+.brand-logo-clickable {
+  @apply cursor-pointer;
+}
+
+.brand-logo-symbol {
+  @apply h-10 w-10 shrink-0 object-contain;
+}
+
+.brand-logo-text {
+  @apply flex min-w-0 flex-col justify-center;
+}
+
+.brand-logo-title {
+  @apply text-[26px] leading-none font-extrabold tracking-[0.14em];
+
+  color: var(--color-primary);
+  font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
+}
+
+.brand-logo-subtitle {
+  @apply mt-1 text-[8.5px] leading-none font-bold tracking-[0.13em] whitespace-nowrap uppercase text-blue-700;
+}
+
+/* Stacked variant */
+.brand-logo-stacked {
+  @apply flex-col gap-3 text-center;
+}
+
+.brand-logo-stacked .brand-logo-symbol {
+  @apply h-24 w-24;
+}
+
+.brand-logo-stacked .brand-logo-text {
+  @apply items-center;
+}
+
+.brand-logo-stacked .brand-logo-title {
+  @apply text-[44px] tracking-[0.2em] pl-[0.2em];
+}
+
+.brand-logo-stacked .brand-logo-subtitle {
+  @apply mt-2.5;
+}
+
+@media (max-width: 768px) {
+  .brand-logo-horizontal .brand-logo-symbol {
+    @apply h-8 w-8;
+  }
+
+  .brand-logo-horizontal .brand-logo-title {
+    @apply text-[21px];
+  }
+
+  .brand-logo-horizontal .brand-logo-subtitle {
+    @apply text-[7px];
+  }
+
+  .brand-logo-stacked .brand-logo-symbol {
+    @apply h-20 w-20;
+  }
+
+  .brand-logo-stacked .brand-logo-title {
+    @apply text-[36px];
+  }
+}
+
+/* Dark theme / primary-coloured sidebar */
+.dark .brand-logo-title,
+.sidebar-bg-primary .desktop-sidebar .brand-logo-title {
+  @apply text-white;
+}
+
+.dark .brand-logo-subtitle,
+.sidebar-bg-primary .desktop-sidebar .brand-logo-subtitle {
+  @apply text-blue-200;
+}

@@ -10059,6 +10059,10 @@ export const translations: Record<string, Record<string, string>> = {
     'Octagon logo': 'अष्टकोण लोगो',
     'Octagon Logo': 'अष्टकोणीय लोगो',
     'Octagone ERP': 'ऑक्टागोन ईआरपी',
+    'DAVV ERP': 'डीएवीवी ईआरपी',
+    'Devi Ahilya Vishwavidyalaya': 'देवी अहिल्या विश्वविद्यालय',
+    '© 2026 DAVV ERP – Devi Ahilya Vishwavidyalaya, Indore':
+      '© 2026 डीएवीवी ईआरपी – देवी अहिल्या विश्वविद्यालय, इंदौर',
     'Remember me': 'याद रखें',
     'Help Center': 'सहायता केंद्र',
     'Bulk Import': 'थोक आयात (Bulk)',

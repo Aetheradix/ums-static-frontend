@@ -4,7 +4,7 @@ import './WorkspaceLayout.css';
 const FooterBar: React.FC = () => (
   <footer className="ws-footer-bar">
     <div className="ws-footer-bar-inner">
-      <div>© 2026 Octagone ERP Systems – Enterprise Operating System</div>
+      <div>© 2026 DAVV ERP – Devi Ahilya Vishwavidyalaya, Indore</div>
       <div className="ws-footer-links">
         <span>Privacy</span>
         <span>Terms</span>
