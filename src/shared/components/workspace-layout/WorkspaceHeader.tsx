@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from 'shared/components/Icon/Icon';
 import { useLanguage } from 'shared/context/useLanguage';
-import { WaffleMenu } from 'shared/new-components';
+import { BrandLogo, WaffleMenu } from 'shared/new-components';
 import { ThemeSettingsSidebar } from './ThemeSettingsSidebar';
 import './WorkspaceHeader.css';
 
@@ -274,10 +274,8 @@ const Header: React.FC = () => {
           >
             <i className="pi pi-bars" />
           </button>
-          <img
-            src="/Octagon_Logo.png"
-            alt="Octagon Logo"
-            className="w-40 max-md:w-32 p-1 object-contain rounded-lg ws-logo-image cursor-pointer ws-header-logo"
+          <BrandLogo
+            className="ws-header-logo"
             onClick={() => navigate('/home')}
           />
         </div>

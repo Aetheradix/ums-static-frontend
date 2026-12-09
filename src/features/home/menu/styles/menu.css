@@ -13,60 +13,11 @@
 
 /* WelcomeBanner */
 .welcome-banner {
-  @apply relative overflow-hidden border border-slate-200 rounded-2xl p-5 mb-6 shadow-[0_4px_20px_rgba(0,0,0,0.04)] max-md:p-4;
-
-  background: var(--gradient-aurora);
-}
-
-.welcome-sso-badge {
-  @apply relative z-10 inline-flex items-center gap-1.5 bg-slate-50/80 border border-slate-200 px-2.5 py-1 rounded-full text-[10px] font-bold text-slate-600 mb-3;
-}
-
-.welcome-sso-icon {
-  @apply text-zinc-900 flex;
-}
-
-.welcome-content {
-  @apply relative z-10 flex justify-between items-center max-md:flex-col max-md:items-start max-md:gap-4 pr-[260px] max-lg:pr-[160px] max-md:pr-0;
-}
-
-.welcome-heading {
-  @apply text-[22px] font-bold mb-1 max-lg:text-[20px] max-sm:text-lg;
-}
-
-.welcome-name {
-  @apply text-black;
-}
-
-.welcome-subtext {
-  @apply text-slate-500 text-[13px] font-medium;
+  @apply relative overflow-hidden border border-slate-200 rounded-2xl mb-6 aspect-[16/5] shadow-[0_4px_20px_rgba(0,0,0,0.04)];
 }
 
 .welcome-banner-img {
-  @apply absolute right-0 top-0 bottom-0 h-full w-auto object-contain select-none pointer-events-none z-0 max-md:hidden;
-}
-
-.welcome-actions {
-  @apply flex gap-2.5 max-md:w-full;
-}
-
-.welcome-btn-outline {
-  @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold border
-         border-slate-200 text-slate-700
-         bg-(--bg-white)
-         hover:bg-slate-50
-         transition-all duration-200
-         max-md:flex-1 max-md:justify-center cursor-pointer;
-}
-
-.welcome-btn-filled {
-  @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold bg-slate-700 text-white hover:bg-slate-800 transition-all duration-200 max-md:flex-1 max-md:justify-center cursor-pointer;
-}
-
-.welcome-btn-outline svg,
-.welcome-btn-filled svg {
-  width: 14px;
-  height: 14px;
+  @apply absolute inset-0 h-full w-full object-cover select-none pointer-events-none;
 }
 
 /* ServiceFilters */
@@ -112,32 +63,8 @@
   border-color: var(--dark-border);
 }
 
-.dark .welcome-sso-badge {
-  background-color: var(--dark-bg);
-  border-color: var(--dark-border);
-  color: var(--text-secondary);
-}
-
-.dark .welcome-heading {
-  color: var(--dark-text);
-}
-
-.dark .welcome-subtext {
-  color: var(--text-secondary);
-}
-
 .dark .welcome-banner-img {
   opacity: 0.85;
-}
-
-.dark .welcome-btn-outline {
-  background-color: var(--dark-bg);
-  border-color: var(--dark-border);
-  color: var(--dark-text);
-}
-
-.dark .welcome-btn-outline:hover {
-  background-color: var(--dark-card-hover);
 }
 
 .dark .service-filters-title {
@@ -159,9 +86,7 @@
   color: var(--black) !important;
 }
 
-.dark .service-filters-link,
-.dark .welcome-name,
-.dark .welcome-sso-icon {
+.dark .service-filters-link {
   color: var(--white) !important;
 }
 

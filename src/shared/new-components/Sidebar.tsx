@@ -2,6 +2,7 @@ import { useMenu } from 'config/menu-routes';
 import React, { useEffect, useState, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from 'shared/components/Icon/Icon';
+import BrandLogo from './BrandLogo';
 import './Sidebar.css';
 
 export interface SidebarItem {
@@ -177,11 +178,15 @@ const Sidebar: React.FC<SidebarProps> = ({
       <div className="app-sidebar-header flex items-center gap-3">
         <div className="app-sidebar-logo-container flex items-center justify-center shrink-0">
           {items.length === 0 ? (
-            <img
-              src={isCollapsed ? '/images/Octagon.png' : '/Octagon_Logo.png'}
-              alt="Logo"
-              className="max-h-[32px] w-auto object-contain ws-logo-image"
-            />
+            isCollapsed ? (
+              <img
+                src="/images/Octagon.png"
+                alt="DAVV logo"
+                className="max-h-[32px] w-auto object-contain"
+              />
+            ) : (
+              <BrandLogo />
+            )
           ) : (
             <span className="app-sidebar-header-icon">
               <Icon name={headerIcon || 'grid_view'} />
@@ -370,8 +375,13 @@ const Sidebar: React.FC<SidebarProps> = ({
                                           className={`app-sidebar-leaf-item ${isLeafActive ? 'active' : ''}`}
                                           onClick={() => {
                                             if (leaf.path) {
-                                              if (leaf.path.startsWith('http')) {
-                                                window.open(leaf.path, '_blank');
+                                              if (
+                                                leaf.path.startsWith('http')
+                                              ) {
+                                                window.open(
+                                                  leaf.path,
+                                                  '_blank'
+                                                );
                                               } else {
                                                 navigate(leaf.path);
                                               }
