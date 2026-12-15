@@ -99,6 +99,10 @@ declare namespace AffiliationManagementSystem {
       nocFile: File | null;
       affidavitFile: File | null;
       regularAuthorityFile: File | null;
+      aidedType?: string | null;
+      autonomousValidUpTo?: string | null;
+      universityLetterFile?: File | null;
+      ugcLetterFile?: File | null;
     };
 
   export interface ProgrammeFeeItem {

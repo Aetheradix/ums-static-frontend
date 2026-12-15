@@ -54,6 +54,9 @@ export default function Create() {
           collegeName: data.collegeName,
           collegeType:
             dummyTypes.find(t => t.id === data.collegeTypeId)?.name || '',
+          aidedType: data.collegeTypeId === 3 ? data.aidedType : undefined,
+          autonomousValidUpTo:
+            data.collegeTypeId === 4 ? data.autonomousValidUpTo : undefined,
           collegeEmail: data.collegeEmail,
           principalDirectorName: data.principalDirectorName,
           principalMobileNo: data.principalMobileNo,

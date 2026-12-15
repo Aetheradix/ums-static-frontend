@@ -32,10 +32,22 @@ export const dummyDistricts = [
 ];
 
 export const dummyTypes = [
-  { id: 1, name: 'Government' },
+  { id: 1, name: 'Govt' },
   { id: 2, name: 'Private' },
   { id: 3, name: 'Aided' },
+  { id: 4, name: 'Autonomous' },
 ];
+
+const aidedTypeOptions = [
+  { id: 'Central', name: 'Central' },
+  { id: 'State', name: 'State' },
+];
+
+// Year up to which the autonomous status is valid: current year to 15 years ahead.
+const autonomousValidUpToOptions = Array.from({ length: 16 }, (_, i) => {
+  const year = String(new Date().getFullYear() + i);
+  return { id: year, name: year };
+});
 
 // Education types come from the Approval Authority master
 // (Affiliation Settings → Approval Authority).
@@ -79,6 +91,10 @@ export default function CollegeRegistrationStep({
     date: string;
   } | null>(null);
   const isPaid = paymentInfo !== null;
+
+  const collegeTypeId = useWatch({ control, name: 'collegeTypeId' });
+  const isAided = collegeTypeId === 3;
+  const isAutonomous = collegeTypeId === 4;
 
   const educationTypeId = useWatch({ control, name: 'educationTypeId' });
   const authorityNocFile = useWatch({ control, name: 'authorityNocFile' });
@@ -168,7 +184,58 @@ export default function CollegeRegistrationStep({
             maxLength={255}
             required
           />
+
+          {isAided && (
+            <DropDownList
+              label="Aided By"
+              defaultOptionText="Select Central / State"
+              placeholder="Select Central / State"
+              data={aidedTypeOptions}
+              textField="name"
+              valueField="id"
+              {...register('aidedType')}
+              required
+            />
+          )}
+
+          {isAutonomous && (
+            <DropDownList
+              label="Valid Up To"
+              defaultOptionText="Select Year"
+              placeholder="Select Year"
+              data={autonomousValidUpToOptions}
+              textField="name"
+              valueField="id"
+              {...register('autonomousValidUpTo')}
+              required
+            />
+          )}
         </FormGrid>
+
+        {isAutonomous && (
+          <div className="mt-4">
+            <FormGrid columns={2}>
+              <FileUpload
+                label="Letter of the University"
+                name="universityLetterFile"
+                control={control}
+                mode="file"
+                accept=".pdf,image/*"
+                uploadNote="Upload the letter issued by the university"
+                required
+              />
+              <FileUpload
+                label="UGC Letter"
+                name="ugcLetterFile"
+                control={control}
+                mode="file"
+                accept=".pdf,image/*"
+                uploadNote="Upload the UGC letter granting autonomous status"
+                required
+              />
+            </FormGrid>
+          </div>
+        )}
       </FormCard>
 
       <FormCard

@@ -101,9 +101,10 @@ export default function ProfileInstitutionalStep({
             name="collegeType"
             control={control}
             data={[
-              { id: 'Government', name: 'Government' },
+              { id: 'Govt', name: 'Govt' },
               { id: 'Private', name: 'Private' },
               { id: 'Aided', name: 'Aided' },
+              { id: 'Autonomous', name: 'Autonomous' },
             ]}
             textField="name"
             valueField="id"
@@ -352,7 +353,6 @@ export default function ProfileInstitutionalStep({
                   address: '',
                   course: '',
                   seats: '',
-                  class: '',
                   year: '',
                   type: '',
                   conditions: '',
@@ -430,17 +430,6 @@ export default function ProfileInstitutionalStep({
                   errorMessage={
                     formState.errors.additionalInstitutions?.[editingInstIndex]
                       ?.seats?.message as string
-                  }
-                />
-                <TextBox
-                  label="Class"
-                  placeholder="Class"
-                  {...register(
-                    `additionalInstitutions.${editingInstIndex}.class`
-                  )}
-                  errorMessage={
-                    formState.errors.additionalInstitutions?.[editingInstIndex]
-                      ?.class?.message as string
                   }
                 />
                 <TextBox

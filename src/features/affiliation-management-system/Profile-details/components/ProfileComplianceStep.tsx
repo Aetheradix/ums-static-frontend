@@ -8,7 +8,7 @@ import {
 } from 'shared/components/forms';
 import { FormCard, FormGrid } from 'shared/new-components';
 import type { ProfileDetailsFormData } from './form.hook';
-import { yesNoNaOptions } from './options';
+import { yesNoNaOptions, yesNoOptions } from './options';
 
 interface ProfileComplianceStepProps {
   register: (name: Path<ProfileDetailsFormData>) => {
@@ -49,11 +49,7 @@ export default function ProfileComplianceStep({
   control,
   formState,
 }: ProfileComplianceStepProps) {
-  const isStatutoryNormsAdhered = useWatch({
-    control,
-    name: 'statutoryNormsAdhered',
-  });
-
+  const societyName = useWatch({ control, name: 'societyName' });
   const isAisheRegistered = useWatch({ control, name: 'aisheRegistered' });
   const isNaacAccredited = useWatch({ control, name: 'naacAccredited' });
 
@@ -68,9 +64,8 @@ export default function ProfileComplianceStep({
         <div className="flex flex-col gap-4">
           <TextBox
             label="Source of funding of the society"
-            placeholder="Enter Details"
-            {...register('sourceOfFunding')}
-            errorMessage={formState.errors.sourceOfFunding?.message as string}
+            value={societyName || ''}
+            readOnly
           />
           <TextBox
             label="Annual projected income & expenditure for the course"
@@ -80,38 +75,47 @@ export default function ProfileComplianceStep({
               formState.errors.annualProjectedIncome?.message as string
             }
           />
-          <FormGrid columns={2}>
-            <DropDownList
-              label="Regular books of accounts maintained?"
-              name="regularBooksMaintained"
-              control={control}
-              placeholder="Select"
-              data={yesNoNaOptions}
-              textField="name"
-              valueField="id"
-              errorMessage={
-                formState.errors.regularBooksMaintained?.message as string
-              }
-            />
-            <DropDownList
-              label="Accounts audited regularly by CA?"
-              name="accountsAudited"
-              control={control}
-              placeholder="Select"
-              data={yesNoNaOptions}
-              textField="name"
-              valueField="id"
-              errorMessage={formState.errors.accountsAudited?.message as string}
-            />
-          </FormGrid>
           <FileUpload
-            label="Latest Audit Report"
+            label="Latest Audit Report Document (Last 3 Years)"
             name="latestAuditReport"
             control={control}
             mode="file"
             accept=".pdf,image/*"
-            uploadNote="Upload the latest audit report certified by the CA"
+            uploadNote="Upload the audit reports of the last 3 years certified by the CA"
             errorMessage={formState.errors.latestAuditReport?.message as string}
+          />
+          <FileUpload
+            label="Receipts and Expenses"
+            name="receiptsExpensesDocument"
+            control={control}
+            mode="file"
+            accept=".pdf,image/*"
+            uploadNote="Upload the receipts and expenses statement"
+            errorMessage={
+              formState.errors.receiptsExpensesDocument?.message as string
+            }
+          />
+          <FileUpload
+            label="Assets and Liabilities"
+            name="assetsLiabilitiesDocument"
+            control={control}
+            mode="file"
+            accept=".pdf,image/*"
+            uploadNote="Upload the assets and liabilities statement"
+            errorMessage={
+              formState.errors.assetsLiabilitiesDocument?.message as string
+            }
+          />
+          <FileUpload
+            label="Bank Particulars"
+            name="bankParticularsDocument"
+            control={control}
+            mode="file"
+            accept=".pdf,image/*"
+            uploadNote="Upload the bank particulars"
+            errorMessage={
+              formState.errors.bankParticularsDocument?.message as string
+            }
           />
         </div>
       </FormCard>
@@ -164,20 +168,6 @@ export default function ProfileComplianceStep({
 
       <FormCard title="UNIVERSITY REQUIREMENTS & COMPLIANCE" icon="building">
         <div className="flex flex-col gap-4">
-          <FormGrid columns={1}>
-            <DropDownList
-              label="Statute 28 fulfilled?"
-              name="statute28Fulfilled"
-              control={control}
-              placeholder="Select"
-              data={yesNoNaOptions}
-              textField="name"
-              valueField="id"
-              errorMessage={
-                formState.errors.statute28Fulfilled?.message as string
-              }
-            />
-          </FormGrid>
           <TextBox
             label="Fee Deposits to University (Affiliation, Renewal, Sports, Cultural, Exam & Other Fees)"
             placeholder="Enter Details"
@@ -194,30 +184,28 @@ export default function ProfileComplianceStep({
               formState.errors.endowmentFundDeposit?.message as string
             }
           />
-          <FormGrid columns={1}>
+          <FormGrid columns={2}>
             <DropDownList
-              label="Statutory norms adhered?"
-              name="statutoryNormsAdhered"
+              label="2(f)"
+              name="recognition2f"
               control={control}
               placeholder="Select"
-              data={yesNoNaOptions}
+              data={yesNoOptions}
               textField="name"
               valueField="id"
-              errorMessage={
-                formState.errors.statutoryNormsAdhered?.message as string
-              }
+              errorMessage={formState.errors.recognition2f?.message as string}
+            />
+            <DropDownList
+              label="12(B)"
+              name="recognition12b"
+              control={control}
+              placeholder="Select"
+              data={yesNoOptions}
+              textField="name"
+              valueField="id"
+              errorMessage={formState.errors.recognition12b?.message as string}
             />
           </FormGrid>
-          {isStatutoryNormsAdhered === 'yes' && (
-            <TextBox
-              label="Statutory Norms Remarks"
-              placeholder="Enter Details"
-              {...register('statutoryNormsRemarks')}
-              errorMessage={
-                formState.errors.statutoryNormsRemarks?.message as string
-              }
-            />
-          )}
 
           <div className="border-t border-gray-100 dark:border-gray-700 pt-4">
             <FormGrid columns={isAisheRegistered === 'yes' ? 2 : 1}>

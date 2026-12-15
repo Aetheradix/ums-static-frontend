@@ -54,6 +54,39 @@ const schema =
         .number()
         .required()
         .messages({ 'number.base': 'Required' }),
+      // Asked only when College Type is Aided (3) / Autonomous (4).
+      aidedType: o.any().when('collegeTypeId', {
+        is: 3,
+        then: o.any().required().invalid(null, '').messages({
+          'any.required': 'Please select Central or State',
+          'any.invalid': 'Please select Central or State',
+        }),
+        otherwise: o.any().optional().allow(null, ''),
+      }),
+      autonomousValidUpTo: o.any().when('collegeTypeId', {
+        is: 4,
+        then: o.any().required().invalid(null, '').messages({
+          'any.required': 'Valid Up To year is required',
+          'any.invalid': 'Valid Up To year is required',
+        }),
+        otherwise: o.any().optional().allow(null, ''),
+      }),
+      universityLetterFile: o.any().when('collegeTypeId', {
+        is: 4,
+        then: o.any().required().invalid(null, '').messages({
+          'any.required': 'Letter of the University is required',
+          'any.invalid': 'Letter of the University is required',
+        }),
+        otherwise: o.any().optional().allow(null, ''),
+      }),
+      ugcLetterFile: o.any().when('collegeTypeId', {
+        is: 4,
+        then: o.any().required().invalid(null, '').messages({
+          'any.required': 'UGC Letter is required',
+          'any.invalid': 'UGC Letter is required',
+        }),
+        otherwise: o.any().optional().allow(null, ''),
+      }),
       societyName: o
         .string()
         .required()

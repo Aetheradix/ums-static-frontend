@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useWatch } from 'react-hook-form';
 import type { Control, FormState, Path } from 'react-hook-form';
 import { Button } from 'shared/components/buttons';
-import { DropDownList, TextBox } from 'shared/components/forms';
+import { DropDownList, FileUpload, TextBox } from 'shared/components/forms';
 import { Grid } from 'shared/components/grid';
 import { Modal } from 'shared/components/popups';
 import { FormCard, FormGrid } from 'shared/new-components';
@@ -19,6 +19,11 @@ interface ProfileCoursesStepProps {
   existingCoursesArray: any;
   trigger?: any;
 }
+
+const courseDurationOptions = ['1', '2', '3', '4', '5', '6'].map(year => ({
+  id: year,
+  name: year === '1' ? '1 Year' : `${year} Years`,
+}));
 
 export default function ProfileCoursesStep({
   register,
@@ -64,7 +69,7 @@ export default function ProfileCoursesStep({
         Existing Courses
       </div>
 
-      <FormCard title="EXISTING COURSES / SUBJECTS" icon="book">
+      <FormCard title="COURSE DETAILS / PERMISSION" icon="book">
         <div className="mb-4">
           <Grid
             data={courseFields.map((field: any, index: number) => {
@@ -80,7 +85,6 @@ export default function ProfileCoursesStep({
                   '',
               },
               { header: 'SEATS', cell: (item: any) => item.seats || '' },
-              { header: 'CLASS', cell: (item: any) => item.class || '' },
               { header: 'YEAR', cell: (item: any) => item.year || '' },
               {
                 header: 'TYPE',
@@ -137,11 +141,13 @@ export default function ProfileCoursesStep({
                 appendCourse({
                   courseName: '',
                   seats: '',
-                  class: '',
+                  duration: '',
                   year: '',
                   type: '',
                   conditions: '',
                   statusOfCompliance: '',
+                  regulatoryPermissionDocument: null,
+                  mpGovtNocDocument: null,
                 });
                 setEditingCourseIndex(courseFields.length);
                 setIsCourseModalOpen(true);
@@ -191,13 +197,17 @@ export default function ProfileCoursesStep({
                       ?.seats?.message as string
                   }
                 />
-                <TextBox
-                  label="Class"
-                  placeholder="Class"
-                  {...register(`existingCourses.${editingCourseIndex}.class`)}
+                <DropDownList
+                  label="Course Duration"
+                  name={`existingCourses.${editingCourseIndex}.duration`}
+                  control={control}
+                  placeholder="Select Duration"
+                  data={courseDurationOptions}
+                  textField="name"
+                  valueField="id"
                   errorMessage={
                     formState.errors.existingCourses?.[editingCourseIndex]
-                      ?.class?.message as string
+                      ?.duration?.message as string
                   }
                 />
                 <TextBox
@@ -253,6 +263,32 @@ export default function ProfileCoursesStep({
                   }
                 />
               </FormGrid>
+              <div className="mt-4 flex flex-col gap-4">
+                <FileUpload
+                  label="Permission of the Regulatory Body"
+                  name={`existingCourses.${editingCourseIndex}.regulatoryPermissionDocument`}
+                  control={control}
+                  mode="file"
+                  accept=".pdf,image/*"
+                  uploadNote="Upload the regulatory body permission for this subject"
+                  errorMessage={
+                    formState.errors.existingCourses?.[editingCourseIndex]
+                      ?.regulatoryPermissionDocument?.message as string
+                  }
+                />
+                <FileUpload
+                  label="MP Government NOC"
+                  name={`existingCourses.${editingCourseIndex}.mpGovtNocDocument`}
+                  control={control}
+                  mode="file"
+                  accept=".pdf,image/*"
+                  uploadNote="Upload the MP Government NOC for this subject"
+                  errorMessage={
+                    formState.errors.existingCourses?.[editingCourseIndex]
+                      ?.mpGovtNocDocument?.message as string
+                  }
+                />
+              </div>
               <div className="mt-6 flex justify-end">
                 <Button
                   label="Save"

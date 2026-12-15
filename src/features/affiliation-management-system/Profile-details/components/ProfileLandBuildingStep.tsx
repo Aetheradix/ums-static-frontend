@@ -127,9 +127,9 @@ export default function ProfileLandBuildingStep({
         </FormGrid>
 
         {(landType === 'self-owned' || landType === 'society-owned') && (
-          <div className="mt-4">
+          <div className="mt-4 flex flex-col gap-4">
             <FileUpload
-              label="Land & Building Registry Document"
+              label="Registry Document"
               name="landRegistryDocument"
               control={control}
               mode="file"
@@ -137,6 +137,28 @@ export default function ProfileLandBuildingStep({
               uploadNote="Upload the registry document of the land and building"
               errorMessage={
                 formState.errors.landRegistryDocument?.message as string
+              }
+            />
+            <FileUpload
+              label="TNCP / Diversion Document"
+              name="landDiversionDocument"
+              control={control}
+              mode="file"
+              accept=".pdf,image/*"
+              uploadNote="Upload the TNCP approval / land diversion document"
+              errorMessage={
+                formState.errors.landDiversionDocument?.message as string
+              }
+            />
+            <FileUpload
+              label="Local Body Permission Document"
+              name="landLocalBodyPermission"
+              control={control}
+              mode="file"
+              accept=".pdf,image/*"
+              uploadNote="Upload the permission issued by the local body"
+              errorMessage={
+                formState.errors.landLocalBodyPermission?.message as string
               }
             />
           </div>
