@@ -1,11 +1,12 @@
 import {
   Controller,
+  useWatch,
   type Control,
   type FormState,
   type Path,
 } from 'react-hook-form';
 import { Checkbox as PrimeCheckbox } from 'primereact/checkbox';
-import { DatePicker, FileUpload, TextBox } from 'shared/components/forms';
+import { FileUpload, TextBox } from 'shared/components/forms';
 import { FormCard, FormGrid } from 'shared/new-components';
 import type { ProfileDetailsFormData } from './form.hook';
 
@@ -19,10 +20,13 @@ interface ProfileCertificationStepProps {
 }
 
 export default function ProfileCertificationStep({
-  register,
   control,
   formState,
 }: ProfileCertificationStepProps) {
+  // Both names come from the General Info step.
+  const principalName = useWatch({ control, name: 'principalDirectorName' });
+  const chairmanName = useWatch({ control, name: 'chairmanName' });
+
   return (
     <>
       <div className="mb-4 text-blue-700 font-semibold border-l-2 border-blue-500 pl-2">
@@ -34,53 +38,35 @@ export default function ProfileCertificationStep({
           <FormGrid columns={2}>
             <TextBox
               label="Principal Name"
-              placeholder="Enter Name"
-              readOnly={true}
-              {...register('principalName')}
-              errorMessage={formState.errors.principalName?.message as string}
+              value={principalName || ''}
+              readOnly
             />
-            <DatePicker
-              label="Date"
-              name="dateOfCertification"
-              control={control}
-              placeholder="Select Date"
-              errorMessage={
-                formState.errors.dateOfCertification?.message as string
-              }
-            />
-          </FormGrid>
-          <FormGrid columns={2}>
-            <FileUpload
-              label="Principal Signature (Upload)"
-              name="principalSignature"
-              control={control}
-              mode="file"
-              accept="image/*"
-              errorMessage={
-                formState.errors.principalSignature?.message as string
-              }
-            />
-            <FileUpload
-              label="Management Member Signature (Upload)"
-              name="managementSignature"
-              control={control}
-              mode="file"
-              accept="image/*"
-              errorMessage={
-                formState.errors.managementSignature?.message as string
-              }
+            <TextBox
+              label="Chairman / Secretary Name"
+              placeholder="Auto-filled from General Info"
+              value={chairmanName || ''}
+              readOnly
             />
           </FormGrid>
           <FileUpload
-            label="Notarised Stamp Paper of Rs. 1,000"
-            name="notarisedStampPaper"
+            label="Affidavit of the Principal"
+            name="principalAffidavit"
             control={control}
             mode="file"
             accept=".pdf,image/*"
-            uploadNote="Upload the scanned copy of the notarised stamp paper of Rs. 1,000"
+            uploadNote="Upload the affidavit signed by the principal"
             errorMessage={
-              formState.errors.notarisedStampPaper?.message as string
+              formState.errors.principalAffidavit?.message as string
             }
+          />
+          <FileUpload
+            label="Affidavit of the Chairman / Secretary"
+            name="chairmanAffidavit"
+            control={control}
+            mode="file"
+            accept=".pdf,image/*"
+            uploadNote="Upload the affidavit signed by the chairman / secretary"
+            errorMessage={formState.errors.chairmanAffidavit?.message as string}
           />
         </div>
       </FormCard>

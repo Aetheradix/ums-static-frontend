@@ -3,8 +3,10 @@ import type { Control, FormState, Path } from 'react-hook-form';
 import { useWatch } from 'react-hook-form';
 import { Button } from 'shared/components/buttons';
 import {
+  DatePicker,
   DropDownList,
   FileUpload,
+  MultiSelectList,
   TextArea,
   TextBox,
 } from 'shared/components/forms';
@@ -36,6 +38,26 @@ const hostelTypeOptions = [
   { id: 'boys', name: 'Boys Hostel' },
   { id: 'girls', name: 'Girls Hostel' },
 ];
+
+const journalTypeOptions = [
+  { id: 'national', name: 'National' },
+  { id: 'international', name: 'International' },
+  { id: 'online', name: 'Online' },
+];
+
+const journalCountFields = [
+  {
+    id: 'national',
+    label: 'National Journals Count',
+    name: 'nationalJournalsCount',
+  },
+  {
+    id: 'international',
+    label: 'International Journals Count',
+    name: 'internationalJournalsCount',
+  },
+  { id: 'online', label: 'Online Journals Count', name: 'onlineJournalsCount' },
+] as const;
 
 export default function ProfileFacilitiesStep({
   register,
@@ -83,6 +105,12 @@ export default function ProfileFacilitiesStep({
   const isJournalsSubscribed = useWatch({
     control,
     name: 'journalsSubscribed',
+  });
+  const journalTypes = useWatch({ control, name: 'journalTypes' }) || [];
+  const librarianCode28 = useWatch({ control, name: 'librarianCode28' });
+  const sportsOfficerCode28 = useWatch({
+    control,
+    name: 'sportsOfficerCode28',
   });
   const booksRelevant = useWatch({
     control,
@@ -153,7 +181,11 @@ export default function ProfileFacilitiesStep({
         </div>
       </FormCard>
 
-      <FormCard title="LABORATORY DETAILS" icon="box">
+      <FormCard
+        title="LABORATORY DETAILS"
+        subtitle="Optional — you can proceed without adding a laboratory record."
+        icon="box"
+      >
         <FormGrid columns={1}>
           <DropDownList
             label="Laboratory Required?"
@@ -408,6 +440,53 @@ export default function ProfileFacilitiesStep({
                   formState.errors.libraryBuildingPhoto?.message as string
                 }
               />
+              <div className="mt-6">
+                <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 border-b pb-2 mb-4">
+                  Librarian Details
+                </h3>
+                <FormGrid columns={2}>
+                  <TextBox
+                    label="Librarian Name"
+                    placeholder="Enter Name"
+                    {...register('librarianName')}
+                    errorMessage={
+                      formState.errors.librarianName?.message as string
+                    }
+                  />
+                  <DatePicker
+                    label="Joining Date"
+                    name="librarianJoiningDate"
+                    control={control}
+                    placeholder="Select Date"
+                    errorMessage={
+                      formState.errors.librarianJoiningDate?.message as string
+                    }
+                  />
+                  <DropDownList
+                    label="Code 28"
+                    name="librarianCode28"
+                    control={control}
+                    placeholder="Select"
+                    data={yesNoNaOptions}
+                    textField="name"
+                    valueField="id"
+                    errorMessage={
+                      formState.errors.librarianCode28?.message as string
+                    }
+                  />
+                  {librarianCode28 === 'yes' && (
+                    <DatePicker
+                      label="Code 28 Selection Date"
+                      name="librarianCode28Date"
+                      control={control}
+                      placeholder="Select Date"
+                      errorMessage={
+                        formState.errors.librarianCode28Date?.message as string
+                      }
+                    />
+                  )}
+                </FormGrid>
+              </div>
             </div>
           )}
         </div>
@@ -518,6 +597,34 @@ export default function ProfileFacilitiesStep({
               </>
             )}
           </FormGrid>
+          {isJournalsSubscribed === 'yes' && (
+            <div className="mt-4">
+              <FormGrid columns={2}>
+                <MultiSelectList
+                  label="Journal Type"
+                  name="journalTypes"
+                  control={control}
+                  placeholder="Select Journal Type"
+                  data={journalTypeOptions}
+                  textField="name"
+                  valueField="id"
+                />
+                {journalCountFields
+                  .filter(field => journalTypes.includes(field.id))
+                  .map(field => (
+                    <TextBox
+                      key={field.id}
+                      label={field.label}
+                      placeholder="Count"
+                      {...register(field.name)}
+                      errorMessage={
+                        formState.errors[field.name]?.message as string
+                      }
+                    />
+                  ))}
+              </FormGrid>
+            </div>
+          )}
         </div>
 
         {isLibraryBuildingAvailable === 'yes' && (
@@ -675,11 +782,106 @@ export default function ProfileFacilitiesStep({
                 />
               </div>
             )}
+            {isPlaygroundAvailable === 'no' && (
+              <div className="mt-4 flex flex-col gap-4">
+                <FileUpload
+                  label="MOU Document"
+                  name="playgroundMouDocument"
+                  control={control}
+                  mode="file"
+                  accept=".pdf,image/*"
+                  uploadNote="Upload the MOU for the ground used by the college"
+                  errorMessage={
+                    formState.errors.playgroundMouDocument?.message as string
+                  }
+                />
+                <FormGrid columns={2}>
+                  <TextBox
+                    label="Distance of the Ground (km)"
+                    placeholder="e.g. 1.5"
+                    {...register('playgroundDistance')}
+                    errorMessage={
+                      formState.errors.playgroundDistance?.message as string
+                    }
+                  />
+                  <TextBox
+                    label="Area of the Ground"
+                    placeholder="e.g. 2 Acres"
+                    {...register('playgroundArea')}
+                    errorMessage={
+                      formState.errors.playgroundArea?.message as string
+                    }
+                  />
+                </FormGrid>
+                <FileUpload
+                  label="Ground Photo"
+                  name="playgroundPhoto"
+                  control={control}
+                  mode="photo"
+                  accept="image/*"
+                  errorMessage={
+                    formState.errors.playgroundPhoto?.message as string
+                  }
+                />
+              </div>
+            )}
+            <div className="mt-6">
+              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 border-b pb-2 mb-4">
+                Sports Officer Details
+              </h3>
+              <FormGrid columns={2}>
+                <TextBox
+                  label="Sports Officer Name"
+                  placeholder="Enter Name"
+                  {...register('sportsOfficerName')}
+                  errorMessage={
+                    formState.errors.sportsOfficerName?.message as string
+                  }
+                />
+                <DatePicker
+                  label="Joining Date"
+                  name="sportsOfficerJoiningDate"
+                  control={control}
+                  placeholder="Select Date"
+                  errorMessage={
+                    formState.errors.sportsOfficerJoiningDate?.message as string
+                  }
+                />
+                <DropDownList
+                  label="Code 28"
+                  name="sportsOfficerCode28"
+                  control={control}
+                  placeholder="Select"
+                  data={yesNoNaOptions}
+                  textField="name"
+                  valueField="id"
+                  errorMessage={
+                    formState.errors.sportsOfficerCode28?.message as string
+                  }
+                />
+                {sportsOfficerCode28 === 'yes' && (
+                  <DatePicker
+                    label="Code 28 Selection Date"
+                    name="sportsOfficerCode28Date"
+                    control={control}
+                    placeholder="Select Date"
+                    errorMessage={
+                      formState.errors.sportsOfficerCode28Date
+                        ?.message as string
+                    }
+                  />
+                )}
+              </FormGrid>
+            </div>
           </div>
         )}
       </FormCard>
 
-      <FormCard title="HOSTEL DETAILS" icon="home">
+      <FormCard
+        title="HOSTEL DETAILS"
+        subtitle="Optional — you can proceed without adding a hostel record."
+        icon="home"
+      >
         <FormGrid columns={1}>
           <DropDownList
             label="Hostel Available?"

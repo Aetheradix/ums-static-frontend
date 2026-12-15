@@ -7,6 +7,8 @@ const STORAGE_KEY = 'ams-college-registration';
 export interface SavedCollegeRegistration {
   collegeName: string;
   collegeType: string;
+  aidedType?: string;
+  autonomousValidUpTo?: string;
   collegeEmail: string;
   principalDirectorName: string;
   principalMobileNo: string;

@@ -774,13 +774,13 @@ export default function InspectionAssignmentList() {
                   label="College Type"
                   value={
                     preview.collegeTypeId === 1
-                      ? 'Government'
+                      ? 'Govt'
                       : preview.collegeTypeId === 2
                         ? 'Private'
                         : preview.collegeTypeId === 3
                           ? 'Aided'
                           : preview.collegeTypeId === 4
-                            ? 'Unaided'
+                            ? 'Autonomous'
                             : 'Other'
                   }
                 />

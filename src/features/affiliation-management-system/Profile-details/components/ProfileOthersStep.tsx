@@ -29,6 +29,8 @@ export default function ProfileOthersStep({
     control,
     name: 'transportAvailable',
   });
+  const transportCount = useWatch({ control, name: 'transportCount' });
+  const busCount = Math.max(0, parseInt(transportCount, 10) || 0);
   const isLiftAvailable = useWatch({ control, name: 'liftAvailable' });
   const isRampAvailable = useWatch({ control, name: 'rampAvailable' });
 
@@ -130,6 +132,7 @@ export default function ProfileOthersStep({
               <TextBox
                 label="Number of Buses / Vehicles"
                 placeholder="e.g. 6"
+                maxLength={2}
                 {...register('transportCount')}
                 errorMessage={
                   formState.errors.transportCount?.message as string
@@ -137,6 +140,20 @@ export default function ProfileOthersStep({
               />
             )}
           </FormGrid>
+          {isTransportAvailable === 'yes' && busCount > 0 && (
+            <div className="mt-4">
+              <FormGrid columns={3}>
+                {Array.from({ length: busCount }, (_, index) => (
+                  <TextBox
+                    key={index}
+                    label={`Bus Number ${index + 1}`}
+                    placeholder="e.g. MP09 AB 1234"
+                    {...register(`busNumbers.${index}`)}
+                  />
+                ))}
+              </FormGrid>
+            </div>
+          )}
           {isTransportAvailable === 'yes' && (
             <div className="mt-4">
               <MultiPhotoUpload

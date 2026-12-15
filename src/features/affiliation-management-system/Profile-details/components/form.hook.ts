@@ -16,11 +16,13 @@ export interface GoverningBodyMember {
 export interface ExistingCourse {
   courseName: string;
   seats: string;
-  class: string;
+  duration: string;
   year: string;
   type: string;
   conditions: string;
   statusOfCompliance: string;
+  regulatoryPermissionDocument?: any;
+  mpGovtNocDocument?: any;
 }
 
 export interface TeachingStaff {
@@ -42,7 +44,6 @@ export interface AdditionalInstitution {
   address: string;
   course: string;
   seats: string;
-  class: string;
   year: string;
   type: string | number;
   conditions: string;
@@ -120,6 +121,8 @@ export interface ProfileDetailsFormData {
   landNormsFulfilled: string;
   landType: string;
   landRegistryDocument: any;
+  landDiversionDocument: any;
+  landLocalBodyPermission: any;
   landRentAgreement: any;
   landLeaseDocument: any;
   landTotalArea: string;
@@ -153,11 +156,19 @@ export interface ProfileDetailsFormData {
   readingRoomDimensions: string;
   readingRoomPhoto: any;
   libraryStaffAvailable: string;
+  librarianName: string;
+  librarianJoiningDate: Date | null;
+  librarianCode28: string;
+  librarianCode28Date: Date | null;
   booksIssuedRegularly: string;
   booksRelevant: string;
   latestPurchaseOrderDocument: any;
   journalsSubscribed: string;
   journalsCount: string;
+  journalTypes: string[];
+  nationalJournalsCount: string;
+  internationalJournalsCount: string;
+  onlineJournalsCount: string;
   latestJournalIssues: string;
 
   laboratoryRequired: string;
@@ -165,10 +176,17 @@ export interface ProfileDetailsFormData {
   hospitalAvailability: string;
 
   sportsFacilityAvailable: string;
+  sportsOfficerName: string;
+  sportsOfficerJoiningDate: Date | null;
+  sportsOfficerCode28: string;
+  sportsOfficerCode28Date: Date | null;
   studentPassFailRecord?: string;
   adequateForStudents: string;
   playgroundAvailable: string;
   playgroundPhoto: any;
+  playgroundMouDocument: any;
+  playgroundDistance: string;
+  playgroundArea: string;
   outdoorGamesFacility: string;
   outdoorFacilitiesInUse: string;
   sportsConsumablesProvided: string;
@@ -193,6 +211,7 @@ export interface ProfileDetailsFormData {
   cctvAvailable: string;
   transportAvailable: string;
   transportCount: string;
+  busNumbers: string[];
   transportPhotos: any[];
   safetyGuardsAvailable: string;
   guardArrangement: string;
@@ -218,22 +237,21 @@ export interface ProfileDetailsFormData {
   accessibleClassroom: string;
 
   // Step 4: Compliance
-  sourceOfFunding: string;
   annualProjectedIncome: string;
-  regularBooksMaintained: string;
-  accountsAudited: string;
   latestAuditReport: any;
+  receiptsExpensesDocument: any;
+  assetsLiabilitiesDocument: any;
+  bankParticularsDocument: any;
 
   statutoryConditions: string;
   sessionPermissionGranted: string;
   mpGovtPermission: string;
   mpGovtConditions: string;
 
-  statute28Fulfilled: string;
   endowmentFundDetails: string;
   endowmentFundDeposit: string;
-  statutoryNormsAdhered: string;
-  statutoryNormsRemarks: string;
+  recognition2f: string;
+  recognition12b: string;
   aisheRegistered: string;
   aisheNumber: string;
   aisheCertificate: any;
@@ -269,11 +287,8 @@ export interface ProfileDetailsFormData {
   buildingMap: any;
 
   // Section 14: Certification & Signatures
-  principalName: string;
-  dateOfCertification: Date | null;
-  principalSignature: any;
-  managementSignature: any;
-  notarisedStampPaper: any;
+  principalAffidavit: any;
+  chairmanAffidavit: any;
   isDeclared: boolean;
 }
 
@@ -293,11 +308,13 @@ const existingCourseSchema = Joi.object({
     .required()
     .messages({ 'string.empty': 'Course Name required' }),
   seats: Joi.string().allow('', null),
-  class: Joi.string().allow('', null),
   year: Joi.string().allow('', null),
   type: Joi.string().allow('', null),
   conditions: Joi.string().allow('', null),
   statusOfCompliance: Joi.string().allow('', null),
+  duration: Joi.string().allow('', null),
+  regulatoryPermissionDocument: Joi.any().allow(null),
+  mpGovtNocDocument: Joi.any().allow(null),
 });
 
 const teachingStaffSchema = Joi.object({
@@ -321,7 +338,6 @@ const additionalInstitutionSchema = Joi.object({
   address: Joi.string().allow('', null),
   course: Joi.string().allow('', null),
   seats: Joi.string().allow('', null),
-  class: Joi.string().allow('', null),
   year: Joi.string().allow('', null),
   type: Joi.any().allow('', null),
   conditions: Joi.string().allow('', null),
@@ -428,6 +444,8 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
   landNormsFulfilled: o.string().allow('', null),
   landType: o.string().allow('', null),
   landRegistryDocument: o.any().allow(null),
+  landDiversionDocument: o.any().allow(null),
+  landLocalBodyPermission: o.any().allow(null),
   landRentAgreement: o.any().allow(null),
   landLeaseDocument: o.any().allow(null),
   landTotalArea: o.string().allow('', null),
@@ -460,11 +478,19 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
   readingRoomDimensions: o.string().allow('', null),
   readingRoomPhoto: o.any().allow(null),
   libraryStaffAvailable: o.string().allow('', null),
+  librarianName: o.string().allow('', null),
+  librarianJoiningDate: o.any().allow(null),
+  librarianCode28: o.string().allow('', null),
+  librarianCode28Date: o.any().allow(null),
   booksIssuedRegularly: o.string().allow('', null),
   booksRelevant: o.string().allow('', null),
   latestPurchaseOrderDocument: o.any().allow(null),
   journalsSubscribed: o.string().allow('', null),
   journalsCount: o.string().allow('', null),
+  journalTypes: o.any().allow(null),
+  nationalJournalsCount: o.string().allow('', null),
+  internationalJournalsCount: o.string().allow('', null),
+  onlineJournalsCount: o.string().allow('', null),
   latestJournalIssues: o.string().allow('', null),
 
   laboratoryRequired: o.string().allow('', null),
@@ -472,10 +498,17 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
   hospitalAvailability: o.string().allow('', null),
 
   sportsFacilityAvailable: o.string().allow('', null),
+  sportsOfficerName: o.string().allow('', null),
+  sportsOfficerJoiningDate: o.any().allow(null),
+  sportsOfficerCode28: o.string().allow('', null),
+  sportsOfficerCode28Date: o.any().allow(null),
   studentPassFailRecord: o.string().allow('', null),
   adequateForStudents: o.string().allow('', null),
   playgroundAvailable: o.string().allow('', null),
   playgroundPhoto: o.any().allow(null),
+  playgroundMouDocument: o.any().allow(null),
+  playgroundDistance: o.string().allow('', null),
+  playgroundArea: o.string().allow('', null),
   outdoorGamesFacility: o.string().allow('', null),
   outdoorFacilitiesInUse: o.string().allow('', null),
   sportsConsumablesProvided: o.string().allow('', null),
@@ -498,6 +531,7 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
   cctvAvailable: o.string().allow('', null),
   transportAvailable: o.string().allow('', null),
   transportCount: o.string().allow('', null),
+  busNumbers: o.any().allow(null),
   transportPhotos: o.any().allow(null),
   safetyGuardsAvailable: o.string().allow('', null),
   guardArrangement: o.string().allow('', null),
@@ -522,22 +556,21 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
   accessibleToilet: o.string().allow('', null),
   accessibleClassroom: o.string().allow('', null),
 
-  sourceOfFunding: o.string().allow('', null),
   annualProjectedIncome: o.string().allow('', null),
-  regularBooksMaintained: o.string().allow('', null),
-  accountsAudited: o.string().allow('', null),
   latestAuditReport: o.any().allow(null),
+  receiptsExpensesDocument: o.any().allow(null),
+  assetsLiabilitiesDocument: o.any().allow(null),
+  bankParticularsDocument: o.any().allow(null),
 
   statutoryConditions: o.string().allow('', null),
   sessionPermissionGranted: o.string().allow('', null),
   mpGovtPermission: o.string().allow('', null),
   mpGovtConditions: o.string().allow('', null),
 
-  statute28Fulfilled: o.string().allow('', null),
   endowmentFundDetails: o.string().allow('', null),
   endowmentFundDeposit: o.string().allow('', null),
-  statutoryNormsAdhered: o.string().allow('', null),
-  statutoryNormsRemarks: o.string().allow('', null),
+  recognition2f: o.string().allow('', null),
+  recognition12b: o.string().allow('', null),
   aisheRegistered: o.string().allow('', null),
   aisheNumber: o.string().allow('', null),
   aisheCertificate: o.any().allow(null),
@@ -568,11 +601,8 @@ const schema = validation.create<ProfileDetailsFormData>(o => ({
   photoOfCollegeBuilding: o.any().allow(null),
   buildingMap: o.any().allow(null),
 
-  principalName: o.string().allow('', null),
-  dateOfCertification: o.any().allow(null),
-  principalSignature: o.any().allow(null),
-  managementSignature: o.any().allow(null),
-  notarisedStampPaper: o.any().allow(null),
+  principalAffidavit: o.any().allow(null),
+  chairmanAffidavit: o.any().allow(null),
   isDeclared: o.boolean().allow(null, false),
 }));
 
@@ -594,7 +624,11 @@ export function useProfileDetailsForm() {
     defaultValues: {
       affiliationType: '',
       collegeName: saved?.collegeName || 'Global Institute of Technology',
-      collegeType: saved?.collegeType || 'Private',
+      // Registrations saved before the rename still hold 'Government'.
+      collegeType:
+        saved?.collegeType === 'Government'
+          ? 'Govt'
+          : saved?.collegeType || 'Private',
       collegeEmail: saved?.collegeEmail || 'admin@globalinstitute.edu',
       principalDirectorName:
         saved?.principalDirectorName || 'Dr. Rajesh Sharma',
@@ -632,6 +666,8 @@ export function useProfileDetailsForm() {
       landNormsFulfilled: '',
       landType: '',
       landRegistryDocument: null,
+      landDiversionDocument: null,
+      landLocalBodyPermission: null,
       landRentAgreement: null,
       landLeaseDocument: null,
       landTotalArea: '',
@@ -663,20 +699,35 @@ export function useProfileDetailsForm() {
       readingRoomDimensions: '',
       readingRoomPhoto: null,
       libraryStaffAvailable: '',
+      librarianName: '',
+      librarianJoiningDate: null,
+      librarianCode28: '',
+      librarianCode28Date: null,
       booksIssuedRegularly: '',
       booksRelevant: '',
       latestPurchaseOrderDocument: null,
       journalsSubscribed: '',
       journalsCount: '',
+      journalTypes: [],
+      nationalJournalsCount: '',
+      internationalJournalsCount: '',
+      onlineJournalsCount: '',
       latestJournalIssues: '',
       laboratoryRequired: '',
       labs: [],
       hospitalAvailability: '',
       sportsFacilityAvailable: '',
+      sportsOfficerName: '',
+      sportsOfficerJoiningDate: null,
+      sportsOfficerCode28: '',
+      sportsOfficerCode28Date: null,
       studentPassFailRecord: '',
       adequateForStudents: '',
       playgroundAvailable: '',
       playgroundPhoto: null,
+      playgroundMouDocument: null,
+      playgroundDistance: '',
+      playgroundArea: '',
       outdoorGamesFacility: '',
       outdoorFacilitiesInUse: '',
       sportsConsumablesProvided: '',
@@ -696,6 +747,7 @@ export function useProfileDetailsForm() {
       cctvAvailable: '',
       transportAvailable: '',
       transportCount: '',
+      busNumbers: [],
       transportPhotos: [],
       safetyGuardsAvailable: '',
       guardArrangement: '',
@@ -719,20 +771,19 @@ export function useProfileDetailsForm() {
       liftPhoto: null,
       accessibleToilet: '',
       accessibleClassroom: '',
-      sourceOfFunding: '',
       annualProjectedIncome: '',
-      regularBooksMaintained: '',
-      accountsAudited: '',
       latestAuditReport: null,
+      receiptsExpensesDocument: null,
+      assetsLiabilitiesDocument: null,
+      bankParticularsDocument: null,
       statutoryConditions: '',
       sessionPermissionGranted: '',
       mpGovtPermission: '',
       mpGovtConditions: '',
-      statute28Fulfilled: '',
       endowmentFundDetails: '',
       endowmentFundDeposit: '',
-      statutoryNormsAdhered: '',
-      statutoryNormsRemarks: '',
+      recognition2f: '',
+      recognition12b: '',
       aisheRegistered: '',
       aisheNumber: '',
       aisheCertificate: null,
@@ -758,11 +809,8 @@ export function useProfileDetailsForm() {
       amenitiesProofDocument: null,
       photoOfCollegeBuilding: null,
       buildingMap: null,
-      principalName: 'Dr. Aryan Patel',
-      dateOfCertification: null,
-      principalSignature: null,
-      managementSignature: null,
-      notarisedStampPaper: null,
+      principalAffidavit: null,
+      chairmanAffidavit: null,
       isDeclared: false,
     },
   });

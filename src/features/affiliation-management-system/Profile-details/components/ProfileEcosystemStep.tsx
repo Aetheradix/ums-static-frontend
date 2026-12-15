@@ -199,11 +199,8 @@ export default function ProfileEcosystemStep({
               {
                 header: 'CODE 28',
                 cell: (item: any) =>
-                  item.collegeCode28 === 'yes'
-                    ? 'Yes'
-                    : item.collegeCode28 === 'no'
-                      ? 'No'
-                      : '',
+                  yesNoNaOptions.find(o => o.id === item.collegeCode28)?.name ||
+                  '',
               },
             ]}
             pagination={false}

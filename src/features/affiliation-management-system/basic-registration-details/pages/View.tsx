@@ -31,6 +31,16 @@ export default function BasicRegistrationDetailsView() {
             value={saved?.collegeType || 'Private'}
             readOnly
           />
+          {saved?.aidedType && (
+            <TextBox label="Aided By" value={saved.aidedType} readOnly />
+          )}
+          {saved?.autonomousValidUpTo && (
+            <TextBox
+              label="Valid Up To"
+              value={saved.autonomousValidUpTo}
+              readOnly
+            />
+          )}
           <TextBox
             label="College Official Email"
             value={saved?.collegeEmail || 'admin@globalinstitute.edu'}
