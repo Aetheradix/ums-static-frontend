@@ -3025,6 +3025,9 @@ export const translations: Record<string, Record<string, string>> = {
     'e.g. B.Tech Standard Admission': 'जैसे ',
     'Notifications & Public Notices': 'अधिसूचनाएँ एवं सार्वजनिक सूचनाएँ',
     'Convert applicants to students': 'आवेदकों को छात्रों में परिवर्तित करें',
+    'Basic Registration Approvals': 'मूल पंजीकरण अनुमोदन',
+    'Approve basic registrations and send login ID and password.':
+      'मूल पंजीकरण स्वीकृत करें और लॉगिन आईडी व पासवर्ड भेजें।',
     'College Registration Approvals': 'कॉलेज पंजीकरण अनुमोदन',
     'Enter society registration no.': 'सोसायटी पंजीकरण संख्या दर्ज करें।',
     'Maximum file size: 250 KB each': 'अधिकतम फ़ाइल आकार: 250 KB प्रत्येक',

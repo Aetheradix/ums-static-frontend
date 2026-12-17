@@ -8891,6 +8891,15 @@ export const menuConfig: Menu.MenuItem[] = [
                 colorScheme: 'teal',
               },
               {
+                label: 'Basic Registration Approvals',
+                slug: 'basic-registration-approval',
+                description:
+                  'Approve basic registrations and send login ID and password.',
+                path: '/affiliation-management-system/basic-registration-approval',
+                icon: 'how_to_reg',
+                colorScheme: 'blue',
+              },
+              {
                 label: 'College Registration Approvals',
                 slug: 'registration-approval',
                 description: 'Manage college registration Approvals.',

@@ -20,6 +20,7 @@ import InspectionStatusReport from './inspection-status-report';
 import ProfileDetails from './Profile-details';
 import InspectionAssignment from './inspection-assignment';
 import FinalRegistrationApproval from './final-registration-approval';
+import BasicRegistrationApproval from './basic-registration-approval';
 import BasicRegistrationDetails from './basic-registration-details';
 import ProfileScrutiny from './profile-scrutiny';
 import InspectionCommittee from './inspection-committee';
@@ -50,6 +51,10 @@ export default function AffiliationManagementSystem() {
       <Route path="admin-login" element={<AdminPortalPage />} />
       <Route path="admin" element={<AdminPortalPage />} />
 
+      <Route
+        path="basic-registration-approval/*"
+        element={<BasicRegistrationApproval />}
+      />
       <Route
         path="registration-approval/*"
         element={<CollegeRegistrationApproval />}
