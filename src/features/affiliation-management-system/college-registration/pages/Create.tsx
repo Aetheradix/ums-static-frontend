@@ -5,6 +5,7 @@ import { ToastService } from 'services';
 import { Button } from 'shared/components/buttons';
 import { FormPage } from 'shared/new-components';
 import { APPROVAL_AUTHORITY_DATA } from '../../settings/approval-authority/data';
+import { addBasicRegistrationRequest } from '../../basic-registration-approval/store';
 import { saveCollegeRegistration } from '../../registrationStore';
 import CollegeRegistrationStep, {
   dummyDistricts,
@@ -50,7 +51,7 @@ export default function Create() {
                   ),
                 ].filter(Boolean)
               : [];
-        saveCollegeRegistration({
+        const registration = {
           collegeName: data.collegeName,
           collegeType:
             dummyTypes.find(t => t.id === data.collegeTypeId)?.name || '',
@@ -82,11 +83,34 @@ export default function Create() {
           applicationFeePaid: data.applicationFeePaid,
           feeTransactionRef: data.feeTransactionRef,
           feePaidDate: data.feePaidDate,
-          applicationNumber:
-            data.applicationNumber ||
-            'APP-' + Math.floor(10000 + Math.random() * 90000),
+          applicationNumber: (data.applicationNumber ||
+            'APP-' + Math.floor(10000 + Math.random() * 90000)) as string,
+        };
+        saveCollegeRegistration(registration);
+        addBasicRegistrationRequest({
+          ...registration,
+          documents: [
+            ...(data.authorityNocDocs || []).map((doc: any) => ({
+              label: `${doc.educationType} - ${doc.authorityName}`,
+              fileName: doc.fileName,
+            })),
+            ...(data.collegeTypeId === 4
+              ? [
+                  {
+                    label: 'Letter of the University',
+                    fileName: data.universityLetterFile?.name || '',
+                  },
+                  {
+                    label: 'UGC Letter',
+                    fileName: data.ugcLetterFile?.name || '',
+                  },
+                ]
+              : []),
+          ],
         });
-        ToastService.success('College Registration submitted successfully.');
+        ToastService.success(
+          'Registration submitted for admin approval. Login ID and password will be emailed after approval.'
+        );
         reset();
         navigate(-1);
       }

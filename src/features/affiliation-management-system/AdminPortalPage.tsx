@@ -22,6 +22,14 @@ export default function AdminPortalPage() {
           path: '/affiliation-management-system/college-affiliation-tracker',
         },
         {
+          title: 'Basic Registration Approvals',
+          description:
+            'Approve basic registrations and send login ID and password.',
+          icon: 'how_to_reg',
+          colorScheme: 'blue',
+          path: '/affiliation-management-system/basic-registration-approval',
+        },
+        {
           title: 'College Registration Approvals',
           description: 'Manage college registration Approvals.',
           icon: 'edit_location',

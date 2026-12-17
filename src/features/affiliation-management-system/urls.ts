@@ -1,5 +1,6 @@
 import { availableFacilityUrls } from 'features/master/college/college-facility/urls';
 import { establishmentYearUrls } from 'features/master/other/establishment-year/urls';
+import { basicRegistrationApprovalUrls } from './basic-registration-approval/urls';
 import { collegeRegistrationApprovalUrls } from './college-registration-approval/urls';
 import { collegeRegistrationUrls } from './college-registration/urls';
 import { collegeRenewalUrls } from './college-renewal/urls';
@@ -12,6 +13,7 @@ import { collegeAffiliationTrackerUrls } from './college-affiliation-tracker/url
 const baseUrl = '/affiliation-management-system';
 export const affiliationManagementSystemUrls = {
   collegeRegistration: collegeRegistrationUrls(baseUrl),
+  basicRegistrationApproval: basicRegistrationApprovalUrls(baseUrl),
   collegeRegistrationApproval: collegeRegistrationApprovalUrls(baseUrl),
   collegeRenewal: collegeRenewalUrls(baseUrl),
   collegeRenewalAdmin: collegeRenewalAdminUrls(baseUrl),
