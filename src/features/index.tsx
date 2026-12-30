@@ -55,7 +55,7 @@ import BillTracking from './bill-tracking';
 import CommunicationManagementRoutes from './communication-management';
 import ContentFederationSystem from './content-federation-system';
 import EventTicketingRoutes from './event-ticketing-management';
-import LegalCaseManagementRoutes from './legal-case-management';
+import LegalMonitoring from './legal-monitoring';
 import TimetableManagementRoutes from './timetable-management';
 import VisitingFaculty from './visiting-faculty';
 import VisitingFacultyPublic from './visiting-faculty/public';
@@ -317,8 +317,8 @@ export default function Features() {
                         element={<ThesisManagementRoutes />}
                       />
                       <Route
-                        path="legal-case-management/*"
-                        element={<LegalCaseManagementRoutes />}
+                        path="legal-monitoring/*"
+                        element={<LegalMonitoring />}
                       />
                       <Route
                         path="communication-management/*"

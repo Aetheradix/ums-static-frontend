@@ -77,7 +77,7 @@ src/
 │   ├── master/             # Master-data CRUD hub (user-management, cms-management nested here, HR/college/academic masters)
 │   ├── mocks.ts            # (per-feature) findMock data sources feed ApiService
 │   └── … ~55 more domain modules …  # admissions-management, hrms, payroll, examination-management,
-│                           #   hostel-management, lms, legal-case-management, civil-infrastructure, etc. (§8)
+│                           #   hostel-management, lms, legal-monitoring, civil-infrastructure, etc. (§8)
 ├── shared/                # SINGLE SOURCE OF TRUTH for UI — see §9
 │   ├── components/         # Base primitives (per-subfolder barrels): buttons, forms, grid, panels,
 │   │                       #   popups, progress, layout, workspace-layout, Icon, Tiles
@@ -455,6 +455,13 @@ Server/data state is React Query (over the mock API); most other state is local 
   engineer/finance, ~11 pages) persists shared state to `localStorage` keys (`civil_works`,
   `civil_ra_bills`, …) and re-hydrates via the native `window` `storage` event — a poor-man's
   shared store across pages/tabs. Treat those keys as a cross-page contract.
+- **Persisted Zustand workflow store:** `features/legal-monitoring/**` (DAVV Legal Monitoring Module,
+  Governance → six logins: Legal Cell Staff, Assistant Registrar, Registrar/VC, Department/OIC,
+  Advocate, Audit/Accounts) keeps all cases, State replies, opinions, bills and masters in one
+  `zustand` `persist` store (`store.ts`, `localStorage['davv-legal-monitoring-v1']`), seeded from
+  `data.ts`. Every login reads the same store, so an action in one login moves the file to the next
+  login's queue (`workflow.ts` maps each stage to its owning login). "Reset Demo Data" on any
+  dashboard restores the seed. It replaced the old `legal-case-management` module.
 
 ---
 
