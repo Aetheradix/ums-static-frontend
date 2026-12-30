@@ -1,0 +1,15 @@
+/* Contempt cases stand out in every hearing list and register. */
+.lm-row-contempt > td {
+  background-color: #fef2f2 !important;
+}
+
+.dark .lm-row-contempt > td {
+  background-color: rgb(69 10 10 / 0.35) !important;
+}
+
+/* Hindi order / notesheet preview: printed, signed by hand, then uploaded. */
+.lm-order-paper {
+  white-space: pre-wrap;
+  font-family: 'Noto Sans Devanagari', 'Mangal', 'Nirmala UI', sans-serif;
+  line-height: 1.9;
+}

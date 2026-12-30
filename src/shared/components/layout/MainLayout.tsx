@@ -62,8 +62,6 @@ const PORTAL_PATHS: string[] = [
   '/affiliation-management-system/admin-login',
   '/policy-compliance-management',
 
-  '/legal-case-management',
-
   '/communication-management',
   '/communication-management/admin',
   '/communication-management/viewer',
