@@ -9654,32 +9654,7 @@ export const menuConfig: Menu.MenuItem[] = [
             path: '/home/sub-menu/legal-case-management-system',
             icon: 'gavel',
             colorScheme: 'blue',
-            children: [
-              {
-                label: 'Case Administrator',
-                description:
-                  'Register cases, schedule hearings, log advocate payments and generate reports.',
-                path: '/legal-case-management/admin',
-                icon: 'admin_panel_settings',
-                colorScheme: 'blue',
-              },
-              {
-                label: 'Data Entry Operator',
-                description:
-                  'Enter case details and record hearings under legal cell supervision.',
-                path: '/legal-case-management/data-entry',
-                icon: 'edit_note',
-                colorScheme: 'purple',
-              },
-              {
-                label: 'Case Viewer',
-                description:
-                  'Read-only access to case dashboards, registers and reports.',
-                path: '/legal-case-management/viewer',
-                icon: 'visibility',
-                colorScheme: 'green',
-              },
-            ],
+            children: [],
           },
         ],
       },

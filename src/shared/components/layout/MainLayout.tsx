@@ -63,9 +63,6 @@ const PORTAL_PATHS: string[] = [
   '/policy-compliance-management',
 
   '/legal-case-management',
-  '/legal-case-management/admin',
-  '/legal-case-management/data-entry',
-  '/legal-case-management/viewer',
 
   '/communication-management',
   '/communication-management/admin',
